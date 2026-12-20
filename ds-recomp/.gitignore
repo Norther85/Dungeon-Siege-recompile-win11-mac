@@ -1,0 +1,44 @@
+# Build output
+build/
+build-*/
+out/
+cmake-build-*/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+
+# IDE
+.vs/
+.vscode/
+*.user
+
+# Python
+__pycache__/
+*.pyc
+
+# --- Retail game files: NOT redistributed ---
+game/
+*.exe
+*.EXE
+*.dll
+*.DLL
+*.iso
+*.zip
+
+# Generated from the binaries, never committed: the rebased image, the
+# catalogs, the lifted C and every other analysis of them.
+src/recomp/gen/
+work/
+
+# Recordings and logs of runs
+*.log
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# The registry file the host makes on first run
+*.reg
+ja2_crash.log
