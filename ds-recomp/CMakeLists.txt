@@ -29,7 +29,18 @@ add_executable(DungeonSiege WIN32
   ${PCRECOMP}/runtime/recomp32/image_loader.c
   ${PCRECOMP}/runtime/recomp32/recomp_trace.c
 )
-pcrecomp_gen_sources(DungeonSiege)   # /Od
+# DS_PROBES (a diagnostic build: set BUILD_DIR=build-probe, set
+# CMAKE_ARGS=-DDS_PROBES=ON, build.cmd): the functions src/probe/ds_probe.h
+# names report their calls to probe.log beside the exe (src/probe/probe.c,
+# the same as the Mac build's, so the two logs can be compared).
+option(DS_PROBES "log the calls src/probe/ds_probe.h names to probe.log" OFF)
+if(DS_PROBES)
+  pcrecomp_gen_sources(DungeonSiege OPTIONS /FI${CMAKE_SOURCE_DIR}/src/probe/ds_probe.h)   # /Od
+  target_sources(DungeonSiege PRIVATE src/probe/probe.c)
+  target_compile_definitions(DungeonSiege PRIVATE DS_PROBES=1)
+else()
+  pcrecomp_gen_sources(DungeonSiege)   # /Od
+endif()
 target_include_directories(DungeonSiege PRIVATE
   src/runtime src/recomp/gen ${PCRECOMP}/runtime ${PCRECOMP}/runtime/native32 ${PCRECOMP}/runtime/recomp32)
 target_compile_definitions(DungeonSiege PRIVATE RECOMP_RETADDR=0u _CRT_SECURE_NO_WARNINGS
