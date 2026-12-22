@@ -1,0 +1,1480 @@
+[probe] Windows build, log started
+[probe] life_state transfer: aspect value at 17BD1174, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD1354, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E581CC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E58234), poll 0
+[probe] life_state transfer: aspect value at 17BD1534, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5829C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E58304), poll 0
+[probe] life_state transfer: aspect value at 17BD1714, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5836C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E583D4), poll 0
+[probe] life_state transfer: aspect value at 17BD18F4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5843C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E584A4), poll 0
+[probe] life_state transfer: aspect value at 17BD1AD4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5850C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E58574), poll 0
+[probe] life_state transfer: aspect value at 17BD1CB4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E585DC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E58644), poll 0
+[probe] life_state transfer: aspect value at 17BD1E94, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E586AC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E58714), poll 0
+[probe] life_state transfer: aspect value at 17BD2074, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5877C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E587E4), poll 0
+[probe] OnStartChore skrit 80010001 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E58234), poll 0
+[probe] OnStartChore skrit 80020002 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E58304), poll 0
+[probe] OnStartChore skrit 80040004 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E584A4), poll 0
+[probe] OnStartChore skrit 80050005 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E58574), poll 0
+[probe] OnStartChore skrit 80030003 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E583D4), poll 0
+[probe] OnStartChore skrit 80060006 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E58644), poll 0
+[probe] life_state transfer: aspect value at 17BD2254, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_object.skrit (obj 17E5891C), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_attack_object_melee.skrit (obj 17E58984), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_attack_object_ranged.skrit (obj 17E589EC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_position.skrit (obj 17E58A54), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_position_ranged.skrit (obj 17E58ABC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\brain_hero.skrit (obj 17E58B24), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_cast.skrit (obj 17E58B8C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_cast_position.skrit (obj 17E58BF4), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_die.skrit (obj 17E58C5C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_do_se_command.skrit (obj 17E58CC4), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_drink.skrit (obj 17E58D94), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_drop.skrit (obj 17E58DFC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_equip.skrit (obj 17E58E64), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_face.skrit (obj 17E58ECC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_fidget.skrit (obj 17E58F34), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_flee_from_object.skrit (obj 17E58F9C), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_follow.skrit (obj 17E59004), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_gain_consciousness.skrit (obj 17E5906C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_get.skrit (obj 17E590D4), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_give.skrit (obj 17E5913C), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_guard.skrit (obj 17E591A4), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_listen.skrit (obj 17E5920C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_move.skrit (obj 17E59274), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_play_anim.skrit (obj 17E592DC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_stop.skrit (obj 17E59344), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_unconscious.skrit (obj 17E593AC), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_use.skrit (obj 17E59414), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E5947C), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E594E4), poll 0
+[probe] life_state transfer: aspect value at 17BD2434, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E596EC), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E59754), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5988C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E598F4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5995C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 17E599C4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E59A2C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E59A94), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 17E59AFC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E59F0C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 17E59FDC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5BB7C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5BCB4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5BD1C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 17E5C05C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5C334), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E597BC), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E59824), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5C46C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E5C4D4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5C53C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 17E5C5A4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5C60C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5C674), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 17E5C6DC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E5CB54), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 17E5CBBC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5ED0C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5F184), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5F254), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 17E5F52C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5F734), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E5C39C), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E5C404), poll 0
+[probe] Skrit enters state 1: world\contentdb\components\fx\guts_manager.skrit (obj 17E597BC), poll 0
+[probe] Skrit enters state 1: world\contentdb\components\fx\guts_manager.skrit (obj 17E5C39C), poll 0
+[probe] rpc from sub_00561D27 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00561E2B to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00561E2B to 0
+[probe] world time 2.028 | rpc decisions 4 (+4); rpc sends 2 (+2); life_state transfers 11 (+11); FromString(life state) 11 (+11); OnStartChore 6 (+6); AnimEventBitTest 2268 (+2268); Skrit OnEnterState 87 (+87);
+[probe] world time last step 0.016669, sim count 107
+[probe]   frame delta: n 53 min 0.0166684 max 0.147171 mean 0.0191319
+[probe]   frame real delta: n 53 min 0.0166684 max 0.147171 mean 0.0191319
+[probe]   WorldTime step: n 106 min 0.0166684 max 0.147171 mean 0.0191319
+[probe]   WorldFx delta: n 53 min 0.0166684 max 0.147171 mean 0.0191319
+[probe]   WorldFx real delta: n 53 min 0.0166684 max 0.147171 mean 0.0191319
+[probe]   chore OnUpdate: n 324 min 0 max 0.147171 mean 0.0187776
+[probe]   Skrit object update: n 433 min 0 max 0 mean 0
+[probe] OnStartChore skrit 80080008 chore 0 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E587E4), poll 0
+[probe] effect 1E8A2354 step 0.0166685 real 0.0166685 | time scale 3.5, max step 1, age 0, duration 2.6, remaining 0
+[probe] effect 1E8A2098 step 0.0166685 real 0.0166685 | time scale 3.5, max step 1, age 0, duration 2.8, remaining 0
+[probe] effect 1E8A04B8 step 0.0166685 real 0.0166685 | time scale 3.5, max step 1, age 0, duration 2.5, remaining 0
+[probe] effect 1E8A2354 step 0.0277895 real 0.0277895 | time scale 3.5, max step 1, age 0.0166685, duration 2.6, remaining 0
+[probe] effect 1E8A2098 step 0.0277895 real 0.0277895 | time scale 3.5, max step 1, age 0.0166685, duration 2.8, remaining 0
+[probe] effect 1E8A04B8 step 0.0277895 real 0.0277895 | time scale 3.5, max step 1, age 0.0166685, duration 2.5, remaining 0
+[probe] effect 1E8A2354 step 0.0166691 real 0.0166691 | time scale 3.5, max step 1, age 0.044458, duration 2.6, remaining 0
+[probe] effect 1E8A2098 step 0.0166691 real 0.0166691 | time scale 3.5, max step 1, age 0.044458, duration 2.8, remaining 0
+[probe] effect 1E8A04B8 step 0.0166691 real 0.0166691 | time scale 3.5, max step 1, age 0.044458, duration 2.5, remaining 0
+[probe] effect 1E8A2354 step 0.0166684 real 0.0166684 | time scale 3.5, max step 1, age 0.0611271, duration 2.6, remaining 0
+[probe] effect 1E8A2098 step 0.0166684 real 0.0166684 | time scale 3.5, max step 1, age 0.0611271, duration 2.8, remaining 0
+[probe] effect 1E8A04B8 step 0.0166684 real 0.0166684 | time scale 3.5, max step 1, age 0.0611271, duration 2.5, remaining 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E58234), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E58304), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E58574), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E583D4), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E584A4), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E58644), poll 0
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E587E4), poll 0
+[probe] world time 12.019 | rpc decisions 8 (+4); rpc sends 4 (+2); OnStartChore 7 (+1); AnimEventBitTest 9023 (+6755); AnimEventBitTest hit 8 (+8); Skrit OnEnterState 95 (+8);
+[probe] world time last step 0.0166685, sim count 705
+[probe]   frame delta: n 299 min 0.0166683 max 0.0277895 mean 0.0167067
+[probe]   frame real delta: n 299 min 0.0166683 max 0.0277895 mean 0.0167067
+[probe]   WorldTime step: n 598 min 0.0166683 max 0.0277895 mean 0.0167067
+[probe]   WorldFx delta: n 299 min 0.0166683 max 0.0277895 mean 0.0167067
+[probe]   WorldFx real delta: n 299 min 0.0166683 max 0.0277895 mean 0.0167067
+[probe]   effect step: n 857 min 0 max 0.0277895 mean 0.0165722
+[probe]   chore OnUpdate: n 2052 min 0 max 0.0277895 mean 0.0166994
+[probe]   Skrit object update: n 2053 min 0 max 0 mean 0
+[probe] OnStartChore skrit 80080008 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E587E4), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E587E4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F86C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F93C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5F9A4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5FA0C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\ui_transition.skrit (obj 17E5FA74), poll 0
+[probe] OnStartChore skrit 80170017 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] OnStartChore skrit 80180018 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] OnStartChore skrit 801A001A chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] OnStartChore skrit 801B001B chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F93C), poll 0
+[probe] OnStartChore skrit 80190019 chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F86C), poll 0
+[probe] OnStartChore skrit 801C001C chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F9A4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E5FBAC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 17E5FC14), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5FC7C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5FCE4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 17E5FD4C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 17E5FDB4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 17E5FE1C), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E5FADC), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E5FB44), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\simple_loop.skrit (obj 17E5FF54), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 1ED90034), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED9009C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 1ED90104), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 1ED9016C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 1ED901D4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED9023C), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\guts_manager.skrit (obj 17E5FE84), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\fx\water_effects.skrit (obj 17E5FEEC), poll 0
+[probe] Skrit enters state 1: world\contentdb\components\fx\guts_manager.skrit (obj 17E5FADC), poll 0
+[probe] Skrit enters state 1: world\contentdb\components\fx\guts_manager.skrit (obj 17E5FE84), poll 0
+[probe] OnStartChore skrit 80170017 chore 2 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 801A001A chore 2 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 801B001B chore 2 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 80190019 chore 2 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 801C001C chore 2 stance 0, from sub_00690A84
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] OnStartChore skrit 80170017 chore 5 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] OnStartChore skrit 801A001A chore 5 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] OnStartChore skrit 801C001C chore 5 stance 0, from sub_00690A84
+[probe] world time 21.988 | rpc decisions 16 (+8); rpc sends 8 (+4); OnStartChore 22 (+15); AnimEventBitTest 15155 (+6132); AnimEventBitTest hit 11 (+3); Skrit OnEnterState 135 (+40);
+[probe] world time last step 0.0166685, sim count 1295
+[probe]   frame delta: n 295 min 0.0166683 max 0.0564531 mean 0.0168973
+[probe]   frame real delta: n 295 min 0.0166683 max 0.0564531 mean 0.0168973
+[probe]   WorldTime step: n 590 min 0.0166683 max 0.0564531 mean 0.0168973
+[probe]   WorldFx delta: n 295 min 0.0166683 max 0.0564531 mean 0.0168973
+[probe]   WorldFx real delta: n 295 min 0.0166683 max 0.0564531 mean 0.0168973
+[probe]   effect step: n 1788 min 0 max 0.0275499 mean 0.0165585
+[probe]   chore OnUpdate: n 1936 min 0 max 0.0564531 mean 0.0167703
+[probe]   Skrit object update: n 2043 min 0 max 0 mean 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F93C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F86C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] OnStartChore skrit 802C002C chore 1 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\select_transition.skrit (obj 1ED9023C), poll 0
+[probe] OnStartChore skrit 80170017 chore 8 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] OnStartChore skrit 801A001A chore 8 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] OnStartChore skrit 80180018 chore 3 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] OnStartChore skrit 801B001B chore 4 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F93C), poll 0
+[probe] OnStartChore skrit 801C001C chore 3 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 80250025 chore 8 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\select_transition.skrit (obj 17E5FE1C), poll 0
+[probe] OnStartChore skrit 802C002C chore 1 stance 0, from sub_00690A84
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 13 fired (bits 00002000), tested by sub_0045191D
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] rpc from sub_00560CDC to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00560E08 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00560E08 to 0
+[probe] rpc from sub_00560F28 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0056102E to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056102E to 0
+[probe] rpc from sub_0056114C to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0056124F to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056124F to 0
+[probe] rpc from sub_004F7DA4 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_004F7F03 to -3: runs here (TLS flag 0)
+[probe] OnStartChore skrit 802C002C chore 1 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 80170017 chore 19 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] OnStartChore skrit 80180018 chore 4 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] OnStartChore skrit 801B001B chore 3 stance 0, from sub_00690A84
+[probe] OnStartChore skrit 801A001A chore 11 stance 0, from sub_00690A84
+[probe] Skrit enters state 1: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] OnStartChore skrit 801C001C chore 4 stance 0, from sub_00690A84
+[probe] rpc from sub_0055FAA8 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0055FBAC to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0055FBAC to 0
+[probe] rpc from sub_00560AA0 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00560B94 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00560B94 to 0
+[probe] world time 31.697 | rpc decisions 38 (+22); rpc sends 18 (+10); OnStartChore 36 (+14); AnimEventBitTest 24621 (+9466); AnimEventBitTest hit 21 (+10); Skrit OnEnterState 152 (+17);
+[probe] world time last step 0.0166691, sim count 1875
+[probe]   frame delta: n 290 min 0.0166683 max 0.0279041 mean 0.0167389
+[probe]   frame real delta: n 290 min 0.0166683 max 0.0279041 mean 0.0167389
+[probe]   WorldTime step: n 580 min 0.0166683 max 0.0279041 mean 0.0167389
+[probe]   WorldFx delta: n 290 min 0.0166683 max 0.0279041 mean 0.0167389
+[probe]   WorldFx real delta: n 290 min 0.0166683 max 0.0279041 mean 0.0167389
+[probe]   effect step: n 940 min 0 max 0.0279041 mean 0.0163945
+[probe]   chore OnUpdate: n 1886 min 0 max 0.0279041 mean 0.0166205
+[probe]   Skrit object update: n 1930 min 0 max 0 mean 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F804), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F79C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F8D4), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F93C), poll 0
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] Skrit enters state 2: art\animations\skrits\ui_transition.skrit (obj 17E5F9A4), poll 0
+[probe] rpc from sub_00582E83 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00582E83 to 0
+[probe] rpc from sub_00562716 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00562716 to 0
+[probe] rpc from sub_005BF197 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005BF197 to 0
+[probe] rpc from sub_005639C8 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005639C8 to 0
+[probe] rpc from sub_00563AC7 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00563AC7 to 0
+[probe] rpc from sub_00565569 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00565569 to 0
+[probe] rpc from sub_005663BC to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005665BE to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005665BE to 0
+[probe] rpc from sub_0057BCEC to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00560491 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00520EC1 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005608B9 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005609B1 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005609B1 to 0
+[probe] world time 0.000 | rpc decisions 61 (+23); rpc sends 33 (+15); AnimEventBitTest 28436 (+3815); AnimEventBitTest hit 26 (+5); Skrit OnEnterState 157 (+5);
+[probe] world time last step 0, sim count 2247
+[probe]   frame delta: n 187 min 0.0166683 max 0.166667 mean 0.0175245
+[probe]   frame real delta: n 187 min 0.0166683 max 0.166667 mean 0.0175245
+[probe]   WorldTime step: n 372 min 0.0166683 max 0.166667 mean 0.0171259
+[probe]   WorldFx delta: n 186 min 0 max 0.0266569 mean 0.0166331
+[probe]   WorldFx real delta: n 186 min 0 max 0.0266569 mean 0.0166331
+[probe]   effect step: n 926 min 0 max 0.0266569 mean 0.0164205
+[probe]   chore OnUpdate: n 1110 min 0.0166683 max 0.0266569 mean 0.016723
+[probe]   Skrit object update: n 1173 min 0 max 0 mean 0
+[probe] life_state transfer: aspect value at 17BD2704, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED92664), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED926CC), poll 0
+[probe] life_state transfer: aspect value at 17BD27F4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_enter_nis.skrit (obj 1ED9286C), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_leave_nis.skrit (obj 1ED928D4), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED9293C), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED929A4), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED92A0C), poll 0
+[probe] life_state transfer: aspect value at 17BD2614, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] Skrit enters state 0: world\ai\jobs\common\brain_hero.skrit (obj 1ED92B44), poll 0
+[probe] Skrit enters state 8: world\ai\jobs\common\job_follow.skrit (obj 1ED92BAC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_stop.skrit (obj 1ED92C14), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_talk.skrit (obj 1ED92C7C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_unconscious.skrit (obj 1ED92CE4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 1ED92D4C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\infinite_loop.skrit (obj 1ED92DB4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED92E1C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 1ED92E84), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED92EEC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 1ED92F54), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\infinite_loop.skrit (obj 1ED92FBC), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_walk.skrit (obj 1ED93024), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED9308C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_attack.skrit (obj 1ED930F4), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_fidget.skrit (obj 1ED9315C), poll 0
+[probe] Skrit enters state 0: art\animations\skrits\select_transition.skrit (obj 1ED931C4), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED9322C), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED93294), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\emitters\sound_emitter_act.skrit (obj 1ED932FC), poll 0
+[probe] Skrit enters state 0: world\contentdb\components\emitters\sound_emitter_act.skrit (obj 1ED93364), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED933CC), poll 0
+[probe] Skrit enters state -1: world\contentdb\components\commands\cmd_camera_command.skrit (obj 1ED93434), poll 0
+[probe] life_state transfer: aspect value at 17BD2524, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_object.skrit (obj 1ED9356C), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_attack_object_melee.skrit (obj 1ED935D4), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_attack_object_ranged.skrit (obj 1ED9363C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_position.skrit (obj 1ED936A4), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_attack_position_ranged.skrit (obj 1ED9370C), poll 0
+[probe] Skrit enters state 9: world\ai\jobs\common\job_cast.skrit (obj 1ED93774), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_cast_position.skrit (obj 1ED937DC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_die.skrit (obj 1ED93844), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_do_se_command.skrit (obj 1ED938AC), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_drink.skrit (obj 1ED9397C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_drop.skrit (obj 1ED939E4), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_equip.skrit (obj 1ED93A4C), poll 0
+[probe] Skrit enters state 0: world\ai\jobs\common\job_face.skrit (obj 1ED93AB4), poll 0
+[probe] life_state transfer: aspect value at 17BD2164, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD1F84, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD1DA4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD1BC4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD19E4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD1804, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD1624, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD1444, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD1264, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD3154, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3244, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3334, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3424, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD3514, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD3604, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD36F4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD37E4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_ignore")
+[probe]   -> life_state now 0
+[probe] life_state transfer: aspect value at 17BD38D4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD39C4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3AB4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3BA4, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3C94, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3D84, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3E74, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] life_state transfer: aspect value at 17BD3F64, default 0, persist saving 0 loading 1, from sub_00533EB3
+[probe]   FromString("ls_alive_conscious")
+[probe]   -> life_state now 1
+[probe] rpc from sub_005B75A4 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005B75A4 to 0
+[probe] SSetLifeState aspect 17BD3FF4: 0 (flag 1), from sub_00473968
+[probe] rpc from sub_00531653 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00531653 to 0
+[probe] SetLifeState aspect 17BD3FF4 (go 07589EA4): 0 -> 0, from sub_00531653
+[probe] rpc from sub_00530C69 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00530C69 to 0
+[probe] rpc from sub_00530A86 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00530A86 to 0
+[probe] rpc from sub_0054263D to -2: SENT ONLY - not run on this machine (TLS flag 0)
+[probe] rpc send from sub_0054263D to -2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] SSetLifeState aspect 17BD4E04: 0 (flag 1), from sub_00473968
+[probe] SetLifeState aspect 17BD4E04 (go 0758B2C0): 1 -> 0, from sub_00531653
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9AF4C) id 1 in 8.45683 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9B28C) id 1 in 17.6535 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9B564) id 1 in 14.7167 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9B634) id 1 in 10.8545 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9B704) id 1 in 18.7874 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9BA44) id 1 in 19.2447 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9BB14) id 1 in 12.1768 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9BC4C) id 1 in 11.051 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9BD84) id 1 in 11.9904 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9BF8C) id 1 in 19.3771 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9C05C) id 1 in 19.6791 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9C12C) id 1 in 9.41379 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9C7AC) id 1 in 11.1262 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9CB54) id 1 in 15.5282 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9CE2C) id 1 in 14.8438 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9CEFC) id 1 in 11.4537 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9CFCC) id 1 in 18.9468 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9D09C) id 1 in 12.2127 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9D23C) id 1 in 18.3666 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9D57C) id 1 in 15.4766 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9E144) id 1 in 18.3939 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9ED74) id 1 in 14.9488 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\sound_emitter.skrit (obj 1ED9F11C) id 1 in 0.321699 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F3F4) id 1 in 11.7701 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F4C4) id 1 in 15.0311 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F664) id 1 in 19.8261 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F734) id 1 in 17.0753 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F86C) id 1 in 16.7492 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9F93C) id 1 in 19.0029 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9FA0C) id 1 in 14.5027 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9FB44) id 1 in 12.296 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9FC7C) id 1 in 16.7805 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 1ED9FDB4) id 1 in 15.7697 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 27680104) id 1 in 13.8786 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\sound_emitter.skrit (obj 276802A4) id 1 in 1.66715 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\sound_emitter.skrit (obj 27680374) id 1 in 1.48778 s, state 0
+[probe] Skrit CreateTimer world\contentdb\components\emitters\generic_emitter.skrit (obj 27680CCC) id 1 in 13.6217 s, state 0
+[probe] rpc from sub_00543DEE to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005441A4 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005442F8 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0053619F to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0053619F to 0
+[probe] rpc from sub_00532B2E to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00532B2E to 0
+[probe] rpc from sub_0056E85F to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056E85F to 0
+[probe] rpc from sub_005B7205 to -3: runs here (TLS flag 0)
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] world time 0.000 | rpc decisions 104 (+43); rpc sends 60 (+27); SetLifeState 2 (+2); SSetLifeState 2 (+2); life_state transfers 1124 (+1113); FromString(life state) 1124 (+1113); Skrit CreateTimer(id, s) 39 (+39); Skrit OnEnterState 655 (+498);
+[probe] world time last step 0, sim count 2247
+[probe]   Skrit object update: n 2210 min 0 max 0 mean 0
+[probe]   Skrit timer seconds: n 39 min 0.321699 max 19.8261 mean 13.2431
+[probe] chores started: 0:1 1:16 2:5 3:3 4:3 5:3 8:3 11:1 19:1
+[probe] anim events seen by AnimEventBitTest: 1:23 12:2 13:1 (of 28436 tests)
+[probe] route sub_00561D27 to -3: runs here x18
+[probe] route sub_00561E2B to 0: sent to all, runs here too x18
+[probe] route sub_00560CDC to -3: runs here x1
+[probe] route sub_00560E08 to 0: sent to all, runs here too x1
+[probe] route sub_00560F28 to -3: runs here x2
+[probe] route sub_0056102E to 0: sent to all, runs here too x2
+[probe] route sub_0056114C to -3: runs here x1
+[probe] route sub_0056124F to 0: sent to all, runs here too x1
+[probe] route sub_004F7DA4 to -3: runs here x1
+[probe] route sub_004F7F03 to -3: runs here x1
+[probe] route sub_0055FAA8 to -3: runs here x1
+[probe] route sub_0055FBAC to 0: sent to all, runs here too x1
+[probe] route sub_00560AA0 to -3: runs here x1
+[probe] route sub_00560B94 to 0: sent to all, runs here too x1
+[probe] route sub_00582E83 to 0: sent to all, runs here too x1
+[probe] route sub_00562716 to 0: sent to all, runs here too x1
+[probe] route sub_005BF197 to 0: sent to all, runs here too x1
+[probe] route sub_005639C8 to 0: sent to all, runs here too x3
+[probe] route sub_00563AC7 to 0: sent to all, runs here too x3
+[probe] route sub_00565569 to 0: sent to all, runs here too x1
+[probe] route sub_005663BC to -3: runs here x1
+[probe] route sub_005665BE to 0: sent to all, runs here too x1
+[probe] route sub_0057BCEC to -3: runs here x1
+[probe] route sub_00560491 to -3: runs here x1
+[probe] route sub_00520EC1 to -3: runs here x2
+[probe] route sub_005608B9 to -3: runs here x8
+[probe] route sub_005609B1 to 0: sent to all, runs here too x8
+[probe] route sub_005B75A4 to 0: sent to all, runs here too x2
+[probe] route sub_00531653 to 0: sent to all, runs here too x2
+[probe] route sub_00530C69 to 0: sent to all, runs here too x2
+[probe] route sub_00530A86 to 0: sent to all, runs here too x2
+[probe] route sub_0054263D to -2: SENT ONLY - not run on this machine x5
+[probe] route sub_00543DEE to -3: runs here x2
+[probe] route sub_005441A4 to -3: runs here x1
+[probe] route sub_005442F8 to -3: runs here x1
+[probe] route sub_0053619F to 0: sent to all, runs here too x1
+[probe] route sub_00532B2E to 0: sent to all, runs here too x2
+[probe] route sub_0056E85F to 0: sent to all, runs here too x1
+[probe] route sub_005B7205 to -3: runs here x1
+[probe] rpc from sub_0053260D to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0053260D to 0
+[probe] rpc from sub_0056DC2E to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056DC2E to 0
+[probe] OnStartChore skrit 80E700DF chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 2903734C req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681554 job 17523874
+[probe] Job SetTimer job 17523874 in 0.255491 s, from sub_00451964
+[probe] SDoJob mind 2903734C req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 276815BC job 17523754
+[probe] SDoJob mind 2903FBDC req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] GetLifeState go 27615890 aspect 00000000 answers 0, asked by sub_005D22A5
+[probe] OnJobInit obj 27681624 job 17525014
+[probe] Job SetTimer job 17525014 in 0.265335 s, from sub_00451964
+[probe] OnStartChore skrit 80DB00D3 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 22A25E24 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 2768168C job 17524F84
+[probe] Job SetTimer job 17524F84 in 0.257847 s, from sub_00451964
+[probe] SDoJob mind 22A25E24 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 276816F4 job 17524EF4
+[probe] SDoJob mind 228B54AC req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] GetLifeState go 07589EA4 aspect 17BD3FF4 answers 0, asked by sub_005D22A5
+[probe] OnJobInit obj 2768175C job 17524E64
+[probe] Job SetTimer job 17524E64 in 0.239143 s, from sub_00451964
+[probe] OnStartChore skrit 808A0082 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228BABD8 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 276817C4 job 17524DD4
+[probe] Job SetTimer job 17524DD4 in 0.259346 s, from sub_00451964
+[probe] OnStartChore skrit 8087007F chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228A69A0 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 2768182C job 17523BD4
+[probe] Job SetTimer job 17523BD4 in 0.254566 s, from sub_00451964
+[probe] SDoJob mind 228A69A0 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681894 job 17523B44
+[probe] OnStartChore skrit 8083007B chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228A6F5C req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 276818FC job 17523AB4
+[probe] Job SetTimer job 17523AB4 in 0.24791 s, from sub_00451964
+[probe] SDoJob mind 228A6F5C req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681964 job 17524D44
+[probe] OnStartChore skrit 807E0076 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228A8880 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 276819CC job 17524CB4
+[probe] Job SetTimer job 17524CB4 in 0.260198 s, from sub_00451964
+[probe] SDoJob mind 228A8880 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681A34 job 17524C24
+[probe] OnStartChore skrit 8073006B chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228A8E3C req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681A9C job 17523A24
+[probe] Job SetTimer job 17523A24 in 0.24718 s, from sub_00451964
+[probe] SDoJob mind 228A8E3C req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681B04 job 17523994
+[probe] OnStartChore skrit 80C500BD chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 229C2B68 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681B6C job 17524B94
+[probe] Job SetTimer job 17524B94 in 0.264343 s, from sub_00451964
+[probe] GetLifeState go 0758B2C0 aspect 17BD4E04 answers 0, asked by sub_005D49CE
+[probe] OnStartChore skrit 806F0067 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228AAF54 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681BD4 job 17524B04
+[probe] Job SetTimer job 17524B04 in 0.245068 s, from sub_00451964
+[probe] SDoJob mind 228AAF54 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681C3C job 17524A74
+[probe] OnStartChore skrit 806B0063 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228AC878 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681CA4 job 175249E4
+[probe] Job SetTimer job 175249E4 in 0.253332 s, from sub_00451964
+[probe] SDoJob mind 228AC878 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681D0C job 17524954
+[probe] OnStartChore skrit 8066005E chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 22861408 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681D74 job 175248C4
+[probe] Job SetTimer job 175248C4 in 0.247034 s, from sub_00451964
+[probe] SDoJob mind 22861408 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681DDC job 17524834
+[probe] OnStartChore skrit 8062005A chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228619C4 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681E44 job 175247A4
+[probe] Job SetTimer job 175247A4 in 0.249129 s, from sub_00451964
+[probe] SDoJob mind 228619C4 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681EAC job 17524714
+[probe] OnStartChore skrit 805E0056 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 22866068 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681F14 job 17524684
+[probe] Job SetTimer job 17524684 in 0.254777 s, from sub_00451964
+[probe] SDoJob mind 22866068 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 27681F7C job 175245F4
+[probe] OnStartChore skrit 805A0052 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 2286798C req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 17E588B4 job 17524564
+[probe] Job SetTimer job 17524564 in 0.243496 s, from sub_00451964
+[probe] SDoJob mind 2286798C req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 17E5884C job 175244D4
+[probe] OnStartChore skrit 8056004E chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228747C4 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 17E5FF54 job 17524444
+[probe] Job SetTimer job 17524444 in 0.241326 s, from sub_00451964
+[probe] SDoJob mind 228747C4 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnJobInit obj 17E5FE1C job 175243B4
+[probe] OnStartChore skrit 8052004A chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228412DC req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17524324 in 0.26272 s, from sub_00451964
+[probe] SDoJob mind 228412DC req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 80B700AF chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228D35F8 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17524204 in 0.262699 s, from sub_00451964
+[probe] SDoJob mind 228D35F8 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 804E0046 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 22847BE0 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 175240E4 in 0.259753 s, from sub_00451964
+[probe] SDoJob mind 22847BE0 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 804A0042 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 22820ED8 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17523FC4 in 0.26189 s, from sub_00451964
+[probe] SDoJob mind 22820ED8 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 8046003E chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 2284C670 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17523EA4 in 0.248087 s, from sub_00451964
+[probe] SDoJob mind 2284C670 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 80AA00A2 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228D9598 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17523D84 in 0.260081 s, from sub_00451964
+[probe] SDoJob mind 228D9598 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 803B0033 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 227C83E0 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17523C64 in 0.259024 s, from sub_00451964
+[probe] OnStartChore skrit 80A6009E chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228DAEBC req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 17526BA4 in 0.255114 s, from sub_00451964
+[probe] SDoJob mind 228DAEBC req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] OnStartChore skrit 809E0096 chore 0 stance 0, from sub_00690A84
+[probe] SDoJob mind 228DC7E0 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] Job SetTimer job 1752C124 in 0.263268 s, from sub_00451964
+[probe] SDoJob mind 228DC7E0 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] effect volume damage min 0.001 max 0.001 scale 0 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166691 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583418, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] GetLifeState go 0758D3A8 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758D444 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758D4E0 aspect 17BD6394 answers 0, asked by sub_005E1E93
+[probe] effect volume damage min 0.001 max 0.001 scale 0.166667 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.583333, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166685 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583398, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0323357 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.113175, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 1ED99FDC id 2 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 1ED93364 id 2 (0)
+[probe] Skrit OnTimer obj 1ED932FC id 2 (0)
+[probe] Skrit OnTimer obj 1ED97FC4 id 2 (0)
+[probe] Skrit OnTimer obj 1ED97E8C id 2 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Job SetTimer job 17524E64 in 0.247517 s, from sub_00451964
+[probe] Job SetTimer job 17523AB4 in 0.251731 s, from sub_00451964
+[probe] Job SetTimer job 17523A24 in 0.256644 s, from sub_00451964
+[probe] Job SetTimer job 17524B04 in 0.261724 s, from sub_00451964
+[probe] Job SetTimer job 175248C4 in 0.246849 s, from sub_00451964
+[probe] Job SetTimer job 175247A4 in 0.259806 s, from sub_00451964
+[probe] Job SetTimer job 17524564 in 0.251736 s, from sub_00451964
+[probe] Job SetTimer job 17524444 in 0.241516 s, from sub_00451964
+[probe] Job SetTimer job 17523EA4 in 0.258249 s, from sub_00451964
+[probe] Job SetTimer job 17523874 in 0.251208 s, from sub_00451964
+[probe] Job SetTimer job 17525014 in 0.260066 s, from sub_00451964
+[probe] Job SetTimer job 17525014 in 0.512127 s, from sub_00451964
+[probe] Job SetTimer job 17524F84 in 0.25447 s, from sub_00451964
+[probe] Job SetTimer job 17524DD4 in 0.264064 s, from sub_00451964
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 1ED9F11C id 1 (0.0107855)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166685 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583398, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166686 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583401, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166684 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583394, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166718 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583513, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.016669 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583415, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.016669 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583415, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166692 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583422, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166685 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583398, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166691 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583418, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0168146 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0588511, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166691 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583418, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166686 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583401, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166688 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583408, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166685 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583398, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166692 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583422, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166686 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583401, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166688 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583408, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.01681 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.058835, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166688 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583408, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166687 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583404, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166689 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583412, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166691 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583418, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166685 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583398, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166693 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583425, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166693 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583425, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166688 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583408, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166686 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583401, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166686 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583401, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166683 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.058339, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] effect volume damage min 0.001 max 0.001 scale 0.0166692 fire 1 source 1A010059 | caller ebx 1ED8B1E8: scaled step 0.0583422, time scale 3.5, min 0.001, max 0.001, from sub_006BBF48
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 27681074 id 1 (0.0162003)
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit OnTimer obj 1ED98CC4 id 1 (0.0162003)
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 27680374 id 1 (0.0118231)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] rpc from sub_0058F195 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0058F195 to 0
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 276802A4 id 1 (0.0158064)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit OnTimer obj 17E5947C id 1 (0)
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] SDoJob mind 227C83E0 req 0000001E 00000001 00000002 00000002 00000000 00000000, from sub_00451964
+[probe] rpc from sub_005C8C84 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005C8E32 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005D3426 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005D3426 to 0
+[probe] rpc from sub_004FB6F5 to -3: runs here (TLS flag 0)
+[probe] SDoJob mind 227C83E0 req 0000001D 00000001 00000005 00000004 00000000 00000000, from sub_005D2679
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] SSetLifeState aspect 17BD3FF4: 1 (flag 1), from sub_00473968
+[probe] SetLifeState aspect 17BD3FF4 (go 07589EA4): 0 -> 1, from sub_00531653
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 1ED98CC4) id 1 in 1 s, state 2
+[probe] Skrit CreateTimer world\contentdb\components\fx\water_effects.skrit (obj 27681074) id 1 in 1 s, state 2
+[probe] SDoJob mind 228B54AC req 00000019 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] SDoJob mind 228B54AC req 00000019 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] SDoJob mind 2903734C req 0000000F 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] rpc from sub_0056AC81 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0056AD8D to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056AD8D to 0
+[probe] rpc from sub_0057CE19 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0057CE19 to 0
+[probe] world time 44.133 | rpc decisions 171 (+67); rpc sends 113 (+53); SetLifeState 3 (+1); SSetLifeState 3 (+1); GetLifeState 24431 (+24431); GetLifeState answering 0 2033 (+2033); Skrit OnTimer 809 (+809); SDoJob 52 (+52); Job SetTimer 3374 (+3374); OnJobInit 53 (+53); effect volume damage 304 (+304); OnStartChore 64 (+28); AnimEventBitTest 30258 (+1822); Skrit CreateTimer(id, s) 127 (+88); Skrit OnEnterState 4275 (+3620);
+[probe] world time last step 0.166667, sim count 2644
+[probe]   frame delta: n 397 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   frame real delta: n 397 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   WorldTime step: n 397 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   WorldFx delta: n 397 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   WorldFx real delta: n 397 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   effect step: n 5964 min 0 max 0.166667 mean 0.110832
+[probe]   chore OnUpdate: n 218 min 0.0166683 max 0.166667 mean 0.0504588
+[probe]   OnGoUpdate: n 21835 min 0.0166683 max 0.166667 mean 0.111167
+[probe]   Skrit object update: n 69251 min 0 max 0.166667 mean 0.0648298
+[probe]   Skrit timer seconds: n 88 min 1 max 1 mean 1
+[probe] life states read: 0:2033 1:22398 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] SDoJob mind 2903734C req 00000019 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] SDoJob mind 2903734C req 0000000C 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] SDoJob mind 2903734C req 0000001B 00000001 00000005 00000004 00000000 00000000, from sub_00451964
+[probe] SDoJob mind 229C2B68 req 00000019 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] SDoJob mind 2903734C req 00000019 00000001 00000002 00000004 00000000 00000000, from sub_00451964
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] SDoJob mind 1B76DFA8 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] SDoJob mind 1B76DFA8 req 00000011 00000001 00000002 00000002 00000000 00000000, from sub_005D0C39
+[probe] SDoJob mind 1B7695D4 req 00000008 00000000 00000005 00000002 00000000 00000000, from sub_005D0C39
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001001), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] rpc from sub_0056BFCC to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0056C18F to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056C18F to 0
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001001), tested by sub_0045191D
+[probe] rpc from sub_0054142D to -3: runs here (TLS flag 0)
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] anim event 12 fired (bits 00001000), tested by sub_0045191D
+[probe] anim event 1 fired (bits 0000000A), tested by sub_0045191D
+[probe] rpc from sub_005C8F32 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005C90DF to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005BCFB1 to -3: runs here (TLS flag 0)
+[probe] rpc from sub_005BD0A8 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005BD0A8 to 0
+[probe] GetLifeState go 0758B224 aspect 17BD4D14 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758BC80 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758BD1C aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758BE54 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758BEF0 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C160 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] RequestProcessHitEngaged mind 228D35F8 (go 0758B2C0), from sub_00451964
+[probe] melee hit processed, mind 228D35F8
+[probe] reach check mind 228D35F8 target 0758BF8C weapon 0758B8D8, from sub_005D7BB4
+[probe] CanHit 1A000059 21000060 1A010059 21000060, from sub_005D7BB4
+[probe] DamageGoMelee attacker 1A000059 weapon 1A010059 victim 21000060, from sub_005D7BB4
+[probe] CalculateDamage attacker 1A000059 weapon 1A010059 victim 21000060 min 1 max 1.5 defense 0 magic 0, from sub_005A8DCA
+[probe] damage this 146514D4 args 21000060 1A000059 1A010059 3F8249A5(1.01787) 21000000(4.33681e-19) 00000000, from sub_005A8DCA
+[probe] SSetLifeState aspect 17BD5DF4: 3 (flag 1), from sub_005ABF1E
+[probe] SetLifeState aspect 17BD5DF4 (go 0758BF8C): 1 -> 3, from sub_00531653
+[probe] rpc from sub_005322CB to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005322CB to 0
+[probe] rpc from sub_005B1C23 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005B1C23 to 0
+[probe] damage this 146514D4 args 454200FF 00000000 00000000 3E2C0691(0.167994) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 0758CC58 aspect 22AED9B4 answers 0, asked by sub_005A97B8
+[probe] damage this 146514D4 args 45490106 00000000 00000000 3E568A5D(0.209512) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 07586868 aspect 22AEE7C4 answers 0, asked by sub_005A97B8
+[probe] damage this 146514D4 args 45490106 00000000 00000000 3D177EDD(0.0369862) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45440101 00000000 00000000 3E5AF51E(0.213826) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 0758961C aspect 22AEEF44 answers 0, asked by sub_005A97B8
+[probe] damage this 146514D4 args 454200FF 00000000 00000000 3E91007B(0.283207) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3EF82F86(0.484738) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 07589580 aspect 22AE50D4 answers 0, asked by sub_005A97B8
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3EC85DDD(0.391341) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45440101 00000000 00000000 3CA0EF03(0.0196452) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45480105 00000000 00000000 3F2B3764(0.668814) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 07586730 aspect 22AEE8B4 answers 0, asked by sub_005A97B8
+[probe] rpc from sub_0049AEE5 to -3: runs here (TLS flag 0)
+[probe] damage this 146514D4 args 454200FF 00000000 00000000 39AD50A1(0.000330572) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3EA8519D(0.328748) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 454D010A 00000000 00000000 3F1F6957(0.622701) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 075856BC aspect 22AEE314 answers 0, asked by sub_005A97B8
+[probe] SSetLifeState aspect 17BD60C4: 3 (flag 1), from sub_00473968
+[probe] SetLifeState aspect 17BD60C4 (go 0758C508): 1 -> 3, from sub_00531653
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3EA8EADD(0.329917) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3B07C9EB(0.00207197) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3A8F73DD(0.00109446) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3A8F02D2(0.00109109) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39BEFA61(0.000364262) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45480105 00000000 00000000 3C517F45(0.0127867) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3989C1C0(0.00026275) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3971D8DA(0.000230643) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 396CFDF8(0.000226013) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3973A4B5(0.000232356) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 396F85EF(0.000228427) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39859A03(0.000254825) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 396E59C0(0.000227309) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39C82C9A(0.000381802) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 454D010A 00000000 00000000 3C0E10F9(0.00867104) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3959B1ED(0.00020761) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3941B049(0.000184716) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3AD08B18(0.00159106) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 399359DC(0.00028105) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3944CC4A(0.000187681) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 393D931E(0.000180793) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3954B8D8(0.000202868) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39435B95(0.000186308) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 394578BD(0.000188324) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 394AB93C(0.000193332) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 394E8A3B(0.000196972) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3947C19E(0.000190502) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3952643B(0.000200645) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39725BEF(0.000231132) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 394AF237(0.000193545) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 397AE4AD(0.00023927) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3978C1DE(0.000237233) 00000000(0) 00000000, from sub_0059CB4F
+[probe] SSetLifeState aspect 17BD4E04: 1 (flag 1), from sub_00473968
+[probe] SetLifeState aspect 17BD4E04 (go 0758B2C0): 0 -> 1, from sub_00531653
+[probe] rpc from sub_0049AC25 to -3: runs here (TLS flag 0)
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39661493(0.000219422) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3A541933(0.000809091) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39B26027(0.000340224) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 398E4A91(0.000271399) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39623C4F(0.000215755) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39740B29(0.000232738) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39A82701(0.000320725) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 3999250E(0.0002921) 00000000(0) 00000000, from sub_0059CB4F
+[probe] world time 143.513 | rpc decisions 288 (+117); rpc sends 213 (+100); SetLifeState 6 (+3); SSetLifeState 6 (+3); life_state transfers 1438 (+314); FromString(life state) 1438 (+314); GetLifeState 69710 (+45279); GetLifeState answering 0 7829 (+5796); DamageGoMelee 1 (+1); damage 53 (+53); Skrit OnTimer 3009 (+2200); SDoJob 91 (+39); Job SetTimer 10590 (+7216); OnJobInit 94 (+41); CalculateDamage 1 (+1); effect volume damage 1004 (+700); RequestProcessHitEngaged 1 (+1); melee hit processed 1 (+1); reach check 1 (+1); CanHit 1 (+1); OnStartChore 100 (+36); AnimEventBitTest 43988 (+13730); AnimEventBitTest hit 82 (+56); Skrit CreateTimer(id, s) 632 (+505); Skrit OnEnterState 12378 (+8103);
+[probe] world time last step 0.0286931, sim count 3271
+[probe]   frame delta: n 627 min 0.0187376 max 0.166667 mean 0.1585
+[probe]   frame real delta: n 627 min 0.0187376 max 0.166667 mean 0.1585
+[probe]   WorldTime step: n 627 min 0.0187376 max 0.166667 mean 0.1585
+[probe]   WorldFx delta: n 627 min 0.0187376 max 0.166667 mean 0.1585
+[probe]   WorldFx real delta: n 627 min 0.0187376 max 0.166667 mean 0.1585
+[probe]   effect step: n 10217 min 0 max 0.166667 mean 0.157503
+[probe]   chore OnUpdate: n 1598 min 0.0187376 max 0.166667 mean 0.110894
+[probe]   OnGoUpdate: n 31001 min 0.0187376 max 0.166667 mean 0.159234
+[probe]   Skrit object update: n 104896 min 0 max 0.166667 mean 0.0912792
+[probe]   Skrit timer seconds: n 505 min 0.244496 max 19.9207 mean 1.75077
+[probe] life states read: 0:7829 1:61820 2:0 3:61 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39B2C952(0.000341008) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39A2453D(0.000309506) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39A1F75E(0.000308926) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 399E4458(0.00030187) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39A683A1(0.000317601) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 39A7D3DE(0.000320106) 00000000(0) 00000000, from sub_0059CB4F
+[probe] damage this 146514D4 args 45430100 00000000 00000000 399D7C04(0.000300378) 00000000(0) 00000000, from sub_0059CB4F
+[probe] GetLifeState go 0758C1FC aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C334 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C3D0 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C46C aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C5A4 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C640 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C814 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C8B0 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C94C aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758C9E8 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758CA84 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758CB20 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 27616904 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] rpc from sub_005E87AB to -3: runs here (TLS flag 0)
+[probe] rpc from sub_00499F8F to -3: runs here (TLS flag 0)
+[probe] rpc from sub_004784FA to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0047A24B to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0047A383 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0047A383 to 0
+[probe] rpc from sub_0056B70B to -3: runs here (TLS flag 0)
+[probe] rpc from sub_0056B879 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_0056B879 to 0
+[probe] rpc from sub_005B228F to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005B228F to 0
+[probe] world time 147.382 | rpc decisions 313 (+25); rpc sends 227 (+14); life_state transfers 1551 (+113); FromString(life state) 1551 (+113); GetLifeState 81697 (+11987); GetLifeState answering 0 12439 (+4610); damage 173 (+120); Skrit OnTimer 3325 (+316); SDoJob 102 (+11); Job SetTimer 10897 (+307); OnJobInit 106 (+12); effect volume damage 1211 (+207); OnStartChore 112 (+12); AnimEventBitTest 71713 (+27725); AnimEventBitTest hit 203 (+121); Skrit CreateTimer(id, s) 672 (+40); Skrit OnEnterState 12869 (+491);
+[probe] world time last step 0.025627, sim count 3450
+[probe]   frame delta: n 179 min 0 max 0.13179 mean 0.0216133
+[probe]   frame real delta: n 179 min 0.0172315 max 0.13179 mean 0.0279978
+[probe]   WorldTime step: n 179 min 0 max 0.13179 mean 0.0216133
+[probe]   WorldFx delta: n 179 min 0 max 0.13179 mean 0.0216133
+[probe]   WorldFx real delta: n 179 min 0.0172315 max 0.13179 mean 0.0279978
+[probe]   effect step: n 2150 min 0.0181661 max 0.13179 mean 0.0322648
+[probe]   chore OnUpdate: n 3537 min 0 max 0.13179 mean 0.020913
+[probe]   OnGoUpdate: n 7532 min 0 max 0.13179 mean 0.0221199
+[probe]   Skrit object update: n 27725 min 0 max 0.13179 mean 0.0121308
+[probe]   Skrit timer seconds: n 40 min 0.212391 max 19.21 mean 2.96202
+[probe] life states read: 0:12439 1:68957 2:0 3:301 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] GetLifeState go 2761A078 aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] rpc from sub_005AF95B to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005AF95B to 0
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0274604 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0283186 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0298627 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0274952 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0274357 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0274007 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 228D35F8 (go 0758B2C0), from sub_00451964
+[probe] melee hit processed, mind 228D35F8
+[probe] reach check mind 228D35F8 target 2761592C weapon 0758B8D8, from sub_005D7BB4
+[probe] CanHit 1A000059 09000087 1A010059 09030087, from sub_005D7BB4
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0279696 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0265839 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0280962 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0272087 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.0321386 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] DamageGoParticle victim 09000087 attacker 1A010059 weapon 1A010059 min 0.001 max 0.001 scale 0.029232 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1A010059 weapon 1A010059 victim 09000087 min 0.001 max 0.001 defense 9 magic 0, from sub_005A9593
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 0758B2C0 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 1A000059 09030087 1A010059, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 1A000059, from sub_005D7BB4
+[probe] CalculateDamage attacker 09000087 weapon 09030087 victim 1A000059 min 4.7 max 9.4 defense 5.16667 magic 0, from sub_005A8DCA
+[probe] rpc from sub_005AAEB3 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005AAEB3 to 0
+[probe] SSetLifeState aspect 17BD4E04: 3 (flag 1), from sub_005ABF1E
+[probe] SetLifeState aspect 17BD4E04 (go 0758B2C0): 1 -> 3, from sub_00531653
+[probe] rpc from sub_005BF724 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005BF724 to 0
+[probe] rpc from sub_005BF8FC to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_005BF8FC to 0
+[probe] GetLifeState go 0758BA10 aspect 17BD5A34 answers 0, asked by sub_005E1E93
+[probe] GetLifeState go 0758BB48 aspect 17BD5C14 answers 0, asked by sub_005E1E93
+[probe] world time 152.381 | rpc decisions 350 (+37); rpc sends 259 (+32); SetLifeState 7 (+1); SSetLifeState 19 (+13); life_state transfers 1637 (+86); FromString(life state) 1637 (+86); GetLifeState 90836 (+9139); GetLifeState answering 0 14500 (+2061); DamageGoMelee 2 (+1); damage 213 (+40); Skrit OnTimer 3569 (+244); SDoJob 119 (+17); Job SetTimer 11285 (+388); OnJobInit 121 (+15); DamageGoParticle 12 (+12); CalculateDamage 14 (+13); effect volume damage 1470 (+259); RequestProcessHitEngaged 3 (+2); melee hit processed 3 (+2); reach check 3 (+2); CanHit 3 (+2); OnStartChore 133 (+21); AnimEventBitTest 103054 (+31341); AnimEventBitTest hit 378 (+175); Skrit CreateTimer(id, s) 750 (+78); Skrit OnEnterState 13499 (+630);
+[probe] world time last step 0.0288028, sim count 3623
+[probe]   frame delta: n 173 min 0.0237009 max 0.0722009 mean 0.0288967
+[probe]   frame real delta: n 173 min 0.0237009 max 0.0722009 mean 0.0288967
+[probe]   WorldTime step: n 173 min 0.0237009 max 0.0722009 mean 0.0288967
+[probe]   WorldFx delta: n 173 min 0.0237009 max 0.0722009 mean 0.0288967
+[probe]   WorldFx real delta: n 173 min 0.0237009 max 0.0722009 mean 0.0288967
+[probe]   effect step: n 3008 min 0 max 0.0722009 mean 0.0288613
+[probe]   chore OnUpdate: n 3992 min 0.0237009 max 0.0722009 mean 0.0288741
+[probe]   OnGoUpdate: n 6743 min 0.0237009 max 0.0722009 mean 0.0288643
+[probe]   Skrit object update: n 26712 min 0 max 0.0722009 mean 0.0153317
+[probe]   Skrit timer seconds: n 78 min 0.241837 max 3.2404 mean 0.708082
+[probe] life states read: 0:14500 1:75679 2:0 3:657 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] world time 157.401 | rpc decisions 369 (+19); rpc sends 276 (+17); life_state transfers 1668 (+31); FromString(life state) 1668 (+31); GetLifeState 98018 (+7182); GetLifeState answering 0 14694 (+194); Skrit OnTimer 3824 (+255); SDoJob 134 (+15); Job SetTimer 11644 (+359); OnJobInit 136 (+15); effect volume damage 1637 (+167); OnStartChore 151 (+18); AnimEventBitTest 143836 (+40782); AnimEventBitTest hit 589 (+211); Skrit CreateTimer(id, s) 810 (+60); Skrit OnEnterState 14037 (+538);
+[probe] world time last step 0.0176434, sim count 3817
+[probe]   frame delta: n 194 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   frame real delta: n 194 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   WorldTime step: n 194 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   WorldFx delta: n 194 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   WorldFx real delta: n 194 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   effect step: n 3770 min 0 max 0.0619054 mean 0.0257156
+[probe]   chore OnUpdate: n 5309 min 0.0170622 max 0.0619054 mean 0.0256949
+[probe]   OnGoUpdate: n 7178 min 0.0170622 max 0.0619054 mean 0.0258765
+[probe]   Skrit object update: n 29175 min 0 max 0.0619054 mean 0.0134778
+[probe]   Skrit timer seconds: n 60 min 0.239529 max 17.0993 mean 1.62395
+[probe] life states read: 0:14694 1:82187 2:0 3:1137 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27616388 weapon 27615CD4, from sub_005D7BB4
+[probe] RequestProcessHitEngaged mind 2293F984 (go 27616388), from sub_00451964
+[probe] melee hit processed, mind 2293F984
+[probe] reach check mind 2293F984 target 2761592C weapon 2761655C, from sub_005D7BB4
+[probe] CanHit 12000090 09000087 12020090 09030087, from sub_005D7BB4
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27616388 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 12000090 09030087 12020090, from sub_005D7BB4
+[probe] RequestProcessHitEngaged mind 2293F984 (go 27616388), from sub_00451964
+[probe] melee hit processed, mind 2293F984
+[probe] reach check mind 2293F984 target 2761592C weapon 2761655C, from sub_005D7BB4
+[probe] CanHit 12000090 09000087 12020090 09030087, from sub_005D7BB4
+[probe] DamageGoMelee attacker 12000090 weapon 12020090 victim 09000087, from sub_005D7BB4
+[probe] CalculateDamage attacker 12000090 weapon 12020090 victim 09000087 min 1.5 max 4 defense 9.054 magic 0, from sub_005A8DCA
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27616388 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 12000090 09030087 12020090, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 12000090, from sub_005D7BB4
+[probe] CalculateDamage attacker 09000087 weapon 09030087 victim 12000090 min 4.7 max 9.4 defense 5.16667 magic 0, from sub_005A8DCA
+[probe] SSetLifeState aspect 276741D4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] world time 162.398 | rpc decisions 379 (+10); rpc sends 286 (+10); SSetLifeState 46 (+27); life_state transfers 1741 (+73); FromString(life state) 1741 (+73); GetLifeState 104491 (+6473); GetLifeState answering 0 14856 (+162); DamageGoMelee 4 (+2); damage 215 (+2); Skrit OnTimer 4007 (+183); SDoJob 148 (+14); Job SetTimer 11990 (+346); OnJobInit 146 (+10); CalculateDamage 16 (+2); effect volume damage 1776 (+139); RequestProcessHitEngaged 8 (+5); melee hit processed 8 (+5); reach check 8 (+5); CanHit 7 (+4); OnStartChore 195 (+44); AnimEventBitTest 190427 (+46591); AnimEventBitTest hit 780 (+191); Skrit CreateTimer(id, s) 882 (+72); Skrit OnEnterState 14611 (+574);
+[probe] world time last step 0.029507, sim count 3979
+[probe]   frame delta: n 162 min 0.0215021 max 0.103189 mean 0.0308453
+[probe]   frame real delta: n 162 min 0.0215021 max 0.103189 mean 0.0308453
+[probe]   WorldTime step: n 162 min 0.0215021 max 0.103189 mean 0.0308453
+[probe]   WorldFx delta: n 162 min 0.0215021 max 0.103189 mean 0.0308453
+[probe]   WorldFx real delta: n 162 min 0.0215021 max 0.103189 mean 0.0308453
+[probe]   effect step: n 3561 min 0 max 0.103189 mean 0.0305295
+[probe]   chore OnUpdate: n 6085 min 0.0215021 max 0.103189 mean 0.0308548
+[probe]   OnGoUpdate: n 6096 min 0.0215021 max 0.103189 mean 0.0308368
+[probe]   Skrit object update: n 26465 min 0 max 0.103189 mean 0.0148432
+[probe]   Skrit timer seconds: n 72 min 0.238932 max 19.4108 mean 2.02436
+[probe] chores started: 0:139 1:26 2:10 3:6 4:3 5:4 6:1 8:4 11:1 19:1
+[probe] anim events seen by AnimEventBitTest: 1:728 9:8 12:42 13:1 16:1 (of 190427 tests)
+[probe] life states read: 0:14856 1:88087 2:0 3:1548 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] route sub_00561D27 to -3: runs here x26
+[probe] route sub_00561E2B to 0: sent to all, runs here too x26
+[probe] route sub_00560CDC to -3: runs here x1
+[probe] route sub_00560E08 to 0: sent to all, runs here too x1
+[probe] route sub_00560F28 to -3: runs here x2
+[probe] route sub_0056102E to 0: sent to all, runs here too x2
+[probe] route sub_0056114C to -3: runs here x1
+[probe] route sub_0056124F to 0: sent to all, runs here too x1
+[probe] route sub_004F7DA4 to -3: runs here x1
+[probe] route sub_004F7F03 to -3: runs here x1
+[probe] route sub_0055FAA8 to -3: runs here x1
+[probe] route sub_0055FBAC to 0: sent to all, runs here too x1
+[probe] route sub_00560AA0 to -3: runs here x1
+[probe] route sub_00560B94 to 0: sent to all, runs here too x1
+[probe] route sub_00582E83 to 0: sent to all, runs here too x1
+[probe] route sub_00562716 to 0: sent to all, runs here too x1
+[probe] route sub_005BF197 to 0: sent to all, runs here too x1
+[probe] route sub_005639C8 to 0: sent to all, runs here too x3
+[probe] route sub_00563AC7 to 0: sent to all, runs here too x3
+[probe] route sub_00565569 to 0: sent to all, runs here too x1
+[probe] route sub_005663BC to -3: runs here x1
+[probe] route sub_005665BE to 0: sent to all, runs here too x1
+[probe] route sub_0057BCEC to -3: runs here x1
+[probe] route sub_00560491 to -3: runs here x1
+[probe] route sub_00520EC1 to -3: runs here x3
+[probe] route sub_005608B9 to -3: runs here x10
+[probe] route sub_005609B1 to 0: sent to all, runs here too x10
+[probe] route sub_005B75A4 to 0: sent to all, runs here too x4
+[probe] route sub_00531653 to 0: sent to all, runs here too x7
+[probe] route sub_00530C69 to 0: sent to all, runs here too x5
+[probe] route sub_00530A86 to 0: sent to all, runs here too x3
+[probe] route sub_0054263D to -2: SENT ONLY - not run on this machine x5
+[probe] route sub_00543DEE to -3: runs here x4
+[probe] route sub_005441A4 to -3: runs here x1
+[probe] route sub_005442F8 to -3: runs here x1
+[probe] route sub_0053619F to 0: sent to all, runs here too x1
+[probe] route sub_00532B2E to 0: sent to all, runs here too x2
+[probe] route sub_0056E85F to 0: sent to all, runs here too x1
+[probe] route sub_005B7205 to -3: runs here x1
+[probe] route sub_0053260D to 0: sent to all, runs here too x32
+[probe] route sub_0056DC2E to 0: sent to all, runs here too x1
+[probe] route sub_0058F195 to 0: sent to all, runs here too x101
+[probe] route sub_005C8C84 to -3: runs here x2
+[probe] route sub_005C8E32 to -3: runs here x2
+[probe] route sub_005D3426 to 0: sent to all, runs here too x33
+[probe] route sub_004FB6F5 to -3: runs here x3
+[probe] route sub_0056AC81 to -3: runs here x2
+[probe] route sub_0056AD8D to 0: sent to all, runs here too x2
+[probe] route sub_0057CE19 to 0: sent to all, runs here too x1
+[probe] route sub_0056BFCC to -3: runs here x3
+[probe] route sub_0056C18F to 0: sent to all, runs here too x3
+[probe] route sub_0054142D to -3: runs here x10
+[probe] route sub_005C8F32 to -3: runs here x1
+[probe] route sub_005C90DF to -3: runs here x1
+[probe] route sub_005BCFB1 to -3: runs here x1
+[probe] route sub_005BD0A8 to 0: sent to all, runs here too x1
+[probe] route sub_005322CB to 0: sent to all, runs here too x16
+[probe] route sub_005B1C23 to 0: sent to all, runs here too x1
+[probe] route sub_0049AEE5 to -3: runs here x1
+[probe] route sub_0049AC25 to -3: runs here x1
+[probe] route sub_005E87AB to -3: runs here x1
+[probe] route sub_00499F8F to -3: runs here x1
+[probe] route sub_004784FA to -3: runs here x2
+[probe] route sub_0047A24B to -3: runs here x2
+[probe] route sub_0047A383 to 0: sent to all, runs here too x2
+[probe] route sub_0056B70B to -3: runs here x3
+[probe] route sub_0056B879 to 0: sent to all, runs here too x3
+[probe] route sub_005B228F to 0: sent to all, runs here too x3
+[probe] route sub_005AF95B to 0: sent to all, runs here too x2
+[probe] route sub_005AAEB3 to 0: sent to all, runs here too x2
+[probe] route sub_005BF724 to 0: sent to all, runs here too x1
+[probe] route sub_005BF8FC to 0: sent to all, runs here too x1
+[probe] GetLifeState asked by sub_005E1E93: 0 x11166, alive or other x5595
+[probe] GetLifeState asked by sub_004A3FFF: 0 x0, alive or other x749
+[probe] GetLifeState asked by sub_005BC135: 0 x0, alive or other x1732
+[probe] GetLifeState asked by sub_005D22A5: 0 x24, alive or other x517
+[probe] GetLifeState asked by sub_005D452E: 0 x2931, alive or other x39168
+[probe] GetLifeState asked by sub_005D49CE: 0 x404, alive or other x29606
+[probe] GetLifeState asked by sub_005D701A: 0 x132, alive or other x8731
+[probe] GetLifeState asked by sub_005D34FA: 0 x0, alive or other x2994
+[probe] GetLifeState asked by sub_005A97B8: 0 x199, alive or other x32
+[probe] GetLifeState asked by sub_005D390E: 0 x0, alive or other x2
+[probe] GetLifeState asked by sub_00558821: 0 x0, alive or other x33
+[probe] GetLifeState asked by sub_00511D18: 0 x0, alive or other x266
+[probe] GetLifeState asked by sub_005E17B4: 0 x0, alive or other x25
+[probe] GetLifeState asked by sub_005D6BD4: 0 x0, alive or other x16
+[probe] GetLifeState asked by sub_005D6FB0: 0 x0, alive or other x20
+[probe] GetLifeState asked by sub_005124A8: 0 x0, alive or other x149
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2293F984 (go 27616388), from sub_00451964
+[probe] melee hit processed, mind 2293F984
+[probe] reach check mind 2293F984 target 2761592C weapon 2761655C, from sub_005D7BB4
+[probe] CanHit 12000090 09000087 12020090 09030087, from sub_005D7BB4
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27616388 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 12000090 09030087 12020090, from sub_005D7BB4
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2293F984 (go 27616388), from sub_00451964
+[probe] melee hit processed, mind 2293F984
+[probe] reach check mind 2293F984 target 2761592C weapon 2761655C, from sub_005D7BB4
+[probe] CanHit 12000090 09000087 12020090 09030087, from sub_005D7BB4
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27616388 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 12000090 09030087 12020090, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 12000090, from sub_005D7BB4
+[probe] CalculateDamage attacker 09000087 weapon 09030087 victim 12000090 min 4.7 max 9.4 defense 5.16667 magic 0, from sub_005A8DCA
+[probe] SSetLifeState aspect 276741D4: 3 (flag 1), from sub_005ABF1E
+[probe] SetLifeState aspect 276741D4 (go 27616388): 1 -> 3, from sub_00531653
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] SSetLifeState aspect 276742C4: 1 (flag 0), from sub_005ABF1E
+[probe] rpc from sub_00601A77 to 0: sent to all, runs here too (TLS flag 0)
+[probe] rpc send from sub_00601A77 to 0
+[probe] world time 167.426 | rpc decisions 404 (+25); rpc sends 307 (+21); SetLifeState 8 (+1); SSetLifeState 173 (+127); life_state transfers 1896 (+155); FromString(life state) 1896 (+155); GetLifeState 110283 (+5792); GetLifeState answering 0 15012 (+156); DamageGoMelee 5 (+1); damage 216 (+1); Skrit OnTimer 4170 (+163); SDoJob 168 (+20); Job SetTimer 12358 (+368); OnJobInit 162 (+16); CalculateDamage 17 (+1); effect volume damage 1908 (+132); RequestProcessHitEngaged 12 (+4); melee hit processed 12 (+4); reach check 12 (+4); CanHit 11 (+4); OnStartChore 215 (+20); AnimEventBitTest 233728 (+43301); AnimEventBitTest hit 952 (+172); Skrit CreateTimer(id, s) 948 (+66); Skrit OnEnterState 15191 (+580);
+[probe] world time last step 0.0268127, sim count 4136
+[probe]   frame delta: n 157 min 0.0266563 max 0.12622 mean 0.0320279
+[probe]   frame real delta: n 157 min 0.0266563 max 0.12622 mean 0.0320279
+[probe]   WorldTime step: n 157 min 0.0266563 max 0.12622 mean 0.0320279
+[probe]   WorldFx delta: n 156 min 0.0266563 max 0.12622 mean 0.0320613
+[probe]   WorldFx real delta: n 156 min 0.0266563 max 0.12622 mean 0.0320613
+[probe]   effect step: n 3377 min 0 max 0.12622 mean 0.0318764
+[probe]   chore OnUpdate: n 5660 min 0.0266563 max 0.12622 mean 0.0320609
+[probe]   OnGoUpdate: n 5973 min 0.0266563 max 0.12622 mean 0.0321698
+[probe]   Skrit object update: n 25571 min 0 max 0.12622 mean 0.015431
+[probe]   Skrit timer seconds: n 66 min 0.242673 max 19.6922 mean 1.87917
+[probe] life states read: 0:15012 1:93136 2:0 3:2135 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 0758BBE4 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 1B00005A 09030087 1B00005A, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 1B00005A, from sub_005D7BB4
+[probe] CalculateDamage attacker 09000087 weapon 09030087 victim 1B00005A min 4.7 max 9.4 defense 0 magic 0, from sub_005A8DCA
+[probe] SetLifeState aspect 17BD5D04 (go 0758BBE4): 1 -> 3, from sub_00531653
+[probe] GetLifeState go 22A17BE8 aspect 17BDE314 answers 0, asked by sub_005A97B8
+[probe] GetLifeState go 22A17B4C aspect 17BDE224 answers 0, asked by sub_005A97B8
+[probe] GetLifeState go 22A17A14 aspect 17BDE044 answers 0, asked by sub_005A97B8
+[probe] GetLifeState go 22A17978 aspect 17BDDF54 answers 0, asked by sub_005A97B8
+[probe] GetLifeState go 22A1C8B0 aspect 17BD12F4 answers 0, asked by sub_005A97B8
+[probe] GetLifeState go 22A17AB0 aspect 17BDE134 answers 0, asked by sub_005A97B8
+[probe] world time 170.885 | rpc decisions 422 (+18); rpc sends 316 (+9); SetLifeState 9 (+1); SSetLifeState 174 (+1); life_state transfers 1945 (+49); FromString(life state) 1945 (+49); GetLifeState 117700 (+7417); GetLifeState answering 0 15676 (+664); DamageGoMelee 6 (+1); damage 301 (+85); Skrit OnTimer 4354 (+184); SDoJob 177 (+9); Job SetTimer 12607 (+249); OnJobInit 170 (+8); CalculateDamage 18 (+1); effect volume damage 2019 (+111); RequestProcessHitEngaged 13 (+1); melee hit processed 13 (+1); reach check 13 (+1); CanHit 12 (+1); OnStartChore 252 (+37); AnimEventBitTest 295585 (+61857); AnimEventBitTest hit 1088 (+136); Skrit CreateTimer(id, s) 986 (+38); Skrit OnEnterState 15594 (+403);
+[probe] world time last step 0, sim count 4351
+[probe]   frame delta: n 215 min 0 max 0.061295 mean 0.0160859
+[probe]   frame real delta: n 215 min 0.0166668 max 0.061295 mean 0.0232738
+[probe]   WorldTime step: n 215 min 0 max 0.061295 mean 0.0160859
+[probe]   WorldFx delta: n 216 min 0 max 0.061295 mean 0.0161355
+[probe]   WorldFx real delta: n 216 min 0.0166668 max 0.061295 mean 0.0232902
+[probe]   effect step: n 2554 min 0 max 0.061295 mean 0.0272366
+[probe]   chore OnUpdate: n 8177 min 0 max 0.061295 mean 0.0156213
+[probe]   OnGoUpdate: n 8904 min 0 max 0.061295 mean 0.0164436
+[probe]   Skrit object update: n 35583 min 0 max 0.061295 mean 0.00792192
+[probe]   Skrit timer seconds: n 38 min 0.247379 max 19.7543 mean 3.26519
+[probe] life states read: 0:15676 1:98944 2:0 3:3080 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] GetLifeState go 276162EC aspect 00000000 answers 0, asked by sub_005E1E93
+[probe] RequestProcessHitEngaged mind 1E7076DC (go 27615EA8), from sub_00451964
+[probe] melee hit processed, mind 1E7076DC
+[probe] reach check mind 1E7076DC target 2761592C weapon 27616118, from sub_005D7BB4
+[probe] CanHit 1000008E 09000087 1001008E 09030087, from sub_005D7BB4
+[probe] DamageGoMelee attacker 1000008E weapon 1001008E victim 09000087, from sub_005D7BB4
+[probe] CalculateDamage attacker 1000008E weapon 1001008E victim 09000087 min 1 max 1.5 defense 9.108 magic 0, from sub_005A8DCA
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27615EA8 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 1000008E 09030087 1001008E, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 1000008E, from sub_005D7BB4
+[probe] CalculateDamage attacker 09000087 weapon 09030087 victim 1000008E min 4.7 max 9.4 defense 5.16667 magic 0, from sub_005A8DCA
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0309191 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0312054 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0293292 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0280152 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0283576 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0302273 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0313767 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0290401 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.029412 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0311139 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0357187 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] world time 174.233 | rpc decisions 449 (+27); rpc sends 339 (+23); SSetLifeState 202 (+28); life_state transfers 2034 (+89); FromString(life state) 2034 (+89); GetLifeState 124423 (+6723); GetLifeState answering 0 15943 (+267); DamageGoMelee 8 (+2); damage 322 (+21); Skrit OnTimer 4513 (+159); SDoJob 189 (+12); Job SetTimer 12829 (+222); OnJobInit 182 (+12); DamageGoParticle 23 (+11); CalculateDamage 31 (+13); effect volume damage 2107 (+88); RequestProcessHitEngaged 15 (+2); melee hit processed 15 (+2); reach check 15 (+2); CanHit 14 (+2); OnStartChore 271 (+19); AnimEventBitTest 366727 (+71142); AnimEventBitTest hit 1205 (+117); Skrit CreateTimer(id, s) 1029 (+43); Skrit OnEnterState 16000 (+406);
+[probe] world time last step 0.0357187, sim count 4551
+[probe]   frame delta: n 200 min 0 max 0.0623393 mean 0.0167424
+[probe]   frame real delta: n 200 min 0.0166683 max 0.0623393 mean 0.0249531
+[probe]   WorldTime step: n 200 min 0 max 0.0623393 mean 0.0167424
+[probe]   WorldFx delta: n 200 min 0 max 0.0623393 mean 0.0167424
+[probe]   WorldFx real delta: n 200 min 0.0166683 max 0.0623393 mean 0.0249531
+[probe]   effect step: n 2472 min 0 max 0.0623393 mean 0.0317159
+[probe]   chore OnUpdate: n 9269 min 0 max 0.0623393 mean 0.0188356
+[probe]   OnGoUpdate: n 7938 min 0 max 0.0623393 mean 0.0166337
+[probe]   Skrit object update: n 34248 min 0 max 0.0623393 mean 0.00764103
+[probe]   Skrit timer seconds: n 43 min 0.241164 max 19.7639 mean 1.42844
+[probe] life states read: 0:15943 1:104771 2:0 3:3709 4:0 5:0 6:0 7:0 8:0 9:0 other:0
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0390049 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0279681 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0281571 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0275027 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] RequestProcessHitEngaged mind 1E7076DC (go 27615EA8), from sub_00451964
+[probe] melee hit processed, mind 1E7076DC
+[probe] reach check mind 1E7076DC target 2761592C weapon 27616118, from sub_005D7BB4
+[probe] CanHit 1000008E 09000087 1001008E 09030087, from sub_005D7BB4
+[probe] DamageGoMelee attacker 1000008E weapon 1001008E victim 09000087, from sub_005D7BB4
+[probe] CalculateDamage attacker 1000008E weapon 1001008E victim 09000087 min 1 max 1.5 defense 9.13986 magic 0, from sub_005A8DCA
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.027764 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0295061 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.027966 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0285924 flags 0 1 1, from sub_00579A77
+[probe] CalculateDamage attacker 1001008E weapon 1001008E victim 09000087 min 0.001 max 0.001 defense 9.13986 magic 0, from sub_005A9593
+[probe] RequestProcessHitEngaged mind 2903734C (go 2761592C), from sub_00451964
+[probe] melee hit processed, mind 2903734C
+[probe] reach check mind 2903734C target 27615EA8 weapon 27615CD4, from sub_005D7BB4
+[probe] CanHit 09000087 1000008E 09030087 1001008E, from sub_005D7BB4
+[probe] DamageGoMelee attacker 09000087 weapon 09030087 victim 1000008E, from sub_005D7BB4
+[probe] SetLifeState aspect 27673D24 (go 27615EA8): 1 -> 3, from sub_00531653
+[probe] DamageGoParticle victim 09000087 attacker 1001008E weapon 1001008E min 0.001 max 0.001 scale 0.0275154 flags 0 1 1, from sub_00579A77
+[probe] world time 176.051 | rpc decisions 486 (+37); rpc sends 362 (+23); SetLifeState 10 (+1); SSetLifeState 280 (+78); GetLifeState 129355 (+4932); GetLifeState answering 0 16116 (+173); DamageGoMelee 10 (+2); damage 333 (+11); Skrit OnTimer 4622 (+109); SDoJob 191 (+2); Job SetTimer 12966 (+137); OnJobInit 184 (+2); DamageGoParticle 32 (+9); CalculateDamage 42 (+11); effect volume damage 2121 (+14); RequestProcessHitEngaged 17 (+2); melee hit processed 17 (+2); reach check 17 (+2); CanHit 16 (+2); OnStartChore 276 (+5); AnimEventBitTest 439797 (+73070); AnimEventBitTest hit 1277 (+72); Skrit CreateTimer(id, s) 1065 (+36); Skrit OnEnterState 16251 (+251);
+[probe] world time last step 0, sim count 4724
+[probe]   frame delta: n 173 min 0 max 0.0390049 mean 0.0105104
+[probe]   frame real delta: n 173 min 0.0166683 max 0.0390049 mean 0.0208757
+[probe]   WorldTime step: n 173 min 0 max 0.0390049 mean 0.0105104
+[probe]   WorldFx delta: n 173 min 0 max 0.0390049 mean 0.0105104
+[probe]   WorldFx real delta: n 173 min 0.0166683 max 0.0390049 mean 0.0208757
+[probe]   effect step: n 1437 min 0 max 0.0390049 mean 0.0271562
+[probe]   chore OnUpdate: n 9528 min 0 max 0.0390049 mean 0.0105378
+[probe]   OnGoUpdate: n 6574 min 0 max 0.0390049 mean 0.0105104
+[probe]   Skrit object update: n 30464 min 0 max 0.0390049 mean 0.00453534
+[probe]   Skrit timer seconds: n 36 min 0.241942 max 12.7712 mean 0.893293
+[probe] life states read: 0:16116 1:108771 2:0 3:4468 4:0 5:0 6:0 7:0 8:0 9:0 other:0
