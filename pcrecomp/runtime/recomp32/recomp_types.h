@@ -24,6 +24,8 @@
 #include <string.h>
 #include <stdio.h>
 #include <math.h>
+#include <float.h>    /* FLT_MIN, FLT_MAX: fp_pc */
+#include <fenv.h>     /* the host's rounding mode follows the guest's RC: fp_set_cw */
 
 #ifdef _MSC_VER
 #include <intrin.h>
@@ -1148,6 +1150,46 @@ static inline double fp_pop_impl(double* st, int* top) {
 #define fp_xch(i) do { double _t = _ST(0); _ST(0) = _ST(i); _ST(i) = _t; \
     int64_t _ti = _STI(0); _STI(0) = _STI(i); _STI(i) = _ti; } while (0)
 
+/* The control word's rounding field (RC, bits 10-11) rounds every x87 result
+ * and every store to a float or a double: nearest-even, down, up or chop. The
+ * model's doubles get it from the host FPU's rounding mode, kept equal to the
+ * guest's: fp_set_cw on fldcw and fninit, fp_sync_rc wherever a thread's
+ * registers come back (each host thread has its own mode, as each guest
+ * thread has its own control word). Dungeon Siege runs in 0x0C7F, chop and
+ * single precision. Rounded to nearest, its Skrit float constants came out
+ * one bit above Windows', every compiled script's checksum differed, and a
+ * Windows copy refused to join a Mac's game as "missing resources". */
+static inline void fp_sync_rc(uint16_t cw) {
+    static const int k_mode[4] = { FE_TONEAREST, FE_DOWNWARD, FE_UPWARD, FE_TOWARDZERO };
+    int m = k_mode[(cw >> 10) & 3];
+    if (fegetround() != m) fesetround(m);
+}
+static inline void fp_set_cw(uint16_t cw) {
+    if ((g_fpu_cw ^ cw) & 0x0C00) fp_sync_rc(cw);
+    g_fpu_cw = cw;
+}
+
+/* The precision field (PC, bits 8-9): 00 rounds the result of each add,
+ * subtract, multiply, divide and square root to a 24-bit mantissa, as
+ * Direct3D sets it and games ask for speed; 10 is the model's double, and 11
+ * (extended) is taken as double. The exponent keeps its wide range, as on the
+ * x87. A double result rounded again to 24 bits is the singly rounded one for
+ * these five operations (53 >= 2 * 24 + 2), in every rounding mode. Without
+ * it, chains kept on the stack (a*b + c*d) ended a bit apart from Windows'. */
+static inline double fp_pc24_wide(double v) {
+    if (v == 0.0 || !isfinite(v)) return v;
+    int e;
+    double m = frexp(v, &e);                    /* 0.5 <= |m| < 1, exactly */
+    return ldexp((double)(float)m, e);          /* rounded by the host's mode, which is RC */
+}
+static inline double fp_pc(double v) {
+    if (g_fpu_cw & 0x0200) return v;            /* PC = 53 or 64 bits */
+    double a = fabs(v);
+    if (a >= FLT_MIN && a <= FLT_MAX) return (double)(float)v;
+    return fp_pc24_wide(v);                     /* past the float exponent range, zero, NaN */
+}
+#define FP_PC(v) fp_pc(v)
+
 /* fist/fistp round by the control word's RC field (bits 10-11), not by C's
  * truncating cast. MSVC's __ftol sets chop before its fistp, so a plain cast
  * looked right for years; Quake-lineage rasterisers deliberately run fistp in
@@ -1155,7 +1197,7 @@ static inline double fp_pop_impl(double* st, int* top) {
  * texture coordinate by up to one. */
 static inline double fp_round_cw(double v, uint16_t cw) {
     switch ((cw >> 10) & 3) {
-    case 0:  return nearbyint(v);   /* nearest-even: the host default mode */
+    case 0:  return nearbyint(v);   /* nearest-even: the host's mode follows RC (fp_sync_rc) */
     case 1:  return floor(v);
     case 2:  return ceil(v);
     default: return trunc(v);

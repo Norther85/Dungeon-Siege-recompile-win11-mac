@@ -1,4 +1,5 @@
-"""fninit resets the x87 control word: the FPU probe reads it right after.
+"""fninit resets the x87 control word: the FPU probe reads it right after, and
+the host's rounding mode follows it (fp_set_cw, recomp_types.h).
 
 Run: py -3 tools/lift/test_finit.py
 """
@@ -20,7 +21,7 @@ def main():
     for enc in (bytes((0xDB, 0xE3)),):     # fninit (finit is wait + fninit)
         insn = LinearInstruction(next(iter(md.disasm(enc, 0x1000))))
         out = "\n".join(Lifter().lift_instruction(insn))
-        if "_fpu_cw = 0x037F" not in out:
+        if "fp_set_cw(0x037F)" not in out:
             print("FAIL %s does not reset the control word:\n%s" % (enc.hex(), out))
             bad += 1
     print("finit: %s" % ("FAIL" if bad else "ok"))

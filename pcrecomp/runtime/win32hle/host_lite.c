@@ -165,6 +165,7 @@ static void regs_load(const regs_t *r) {
     g_fs_base=r->fs; g_cur_func=r->cur;
     memcpy(X87_TOP, r->st, sizeof r->st); g_fp_top=r->fp_top; g_fpu_cw=r->fpu_cw;
     memcpy(g_mm, r->mm, sizeof g_mm);
+    fp_sync_rc(g_fpu_cw);     /* this host thread's rounding mode is the control word's RC */
 }
 
 /* A guest thread's stack and simulated TIB. Lifted code reads fs:[n] as

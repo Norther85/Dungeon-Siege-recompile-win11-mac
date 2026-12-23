@@ -949,6 +949,12 @@ From #9. Found bringing Nocturne (Terminal Reality, Watcom C/C++32) in game.
 
 ### Fixed
 
+- `recomp32`: x87 results follow the control word's rounding (RC) and precision (PC) fields, where
+  they were rounded to nearest at double precision whatever it said. `fldcw` and `fninit` set the
+  host FPU's rounding mode (`fp_set_cw`), a thread's switch brings it back (`fp_sync_rc`), and each
+  add, subtract, multiply, divide and square root goes through `FP_PC`. Dungeon Siege runs in chop
+  and single precision: its compiled scripts' checksums differed from the original's by one bit in
+  some constants, and the original refused to play with it over the network. Needs a new lift.
 - `difftest.py`: function mode builds on Windows (no `-lm` to link there).
 - native32: guest setjmp/longjmp imported from msvcrt. drive32 gives each call to
   `_setjmp3`/`_setjmp` (direct or through a `jmp [IAT]` thunk) a landing pad after it, and

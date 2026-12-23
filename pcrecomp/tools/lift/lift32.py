@@ -1857,61 +1857,72 @@ class Lifter:
                                  f"MEM64({addr}) = (uint64_t)_q; }} {comment}")
 
         elif m == 'fadd':
+            # The results of fadd/fsub/fsubr/fmul/fdiv/fdivr (and their p and i
+            # forms) and of fsqrt go through FP_PC: the control word's precision
+            # field rounds them to 24 bits when a game asks for single precision.
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} += {self._fmt_fpu_src(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({d} + {self._fmt_fpu_src(ops)}); {comment}")
             else:
-                lines.append(f"_st[0] += _st[1]; {comment}")
+                lines.append(f"_st[0] = FP_PC(_st[0] + _st[1]); {comment}")
 
         elif m == 'faddp':
-            lines.append(f"{{ double _v = fp_pop(); {self._fpu_popdst(ops)} += _v; }} {comment}")
+            d = self._fpu_popdst(ops)
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC({d} + _v); }} {comment}")
 
         elif m == 'fsub':
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} -= {self._fmt_fpu_src(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({d} - {self._fmt_fpu_src(ops)}); {comment}")
             else:
-                lines.append(f"_st[0] -= _st[1]; {comment}")
+                lines.append(f"_st[0] = FP_PC(_st[0] - _st[1]); {comment}")
 
         elif m == 'fsubp':
             d = self._fpu_popdst(ops)
-            lines.append(f"{{ double _v = fp_pop(); {d} -= _v; }} {comment}")
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC({d} - _v); }} {comment}")
 
         elif m == 'fsubr':
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} = {self._fmt_fpu_src(ops)} - {self._fpu_dst(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({self._fmt_fpu_src(ops)} - {d}); {comment}")
 
         elif m == 'fsubrp':
             d = self._fpu_popdst(ops)
-            lines.append(f"{{ double _v = fp_pop(); {d} = _v - {d}; }} {comment}")
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC(_v - {d}); }} {comment}")
 
         elif m == 'fmul':
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} *= {self._fmt_fpu_src(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({d} * {self._fmt_fpu_src(ops)}); {comment}")
             else:
-                lines.append(f"_st[0] *= _st[1]; {comment}")
+                lines.append(f"_st[0] = FP_PC(_st[0] * _st[1]); {comment}")
 
         elif m == 'fmulp':
-            lines.append(f"{{ double _v = fp_pop(); {self._fpu_popdst(ops)} *= _v; }} {comment}")
+            d = self._fpu_popdst(ops)
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC({d} * _v); }} {comment}")
 
         elif m == 'fdiv':
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} /= {self._fmt_fpu_src(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({d} / {self._fmt_fpu_src(ops)}); {comment}")
             else:
-                lines.append(f"_st[0] /= _st[1]; {comment}")
+                lines.append(f"_st[0] = FP_PC(_st[0] / _st[1]); {comment}")
 
         elif m == 'fdivp':
             d = self._fpu_popdst(ops)
             # A zero divisor gives the IEEE answer, as on the masked x87 (inf,
             # or NaN for 0/0) -- not the dividend, which this used to keep, and
             # only here and in fdivrp (difftest --pe, Crazy Taxi's 0x431244).
-            lines.append(f"{{ double _v = fp_pop(); {d} = {d} / _v; }} {comment}")
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC({d} / _v); }} {comment}")
 
         elif m == 'fdivr':
             if ops:
-                lines.append(f"{self._fpu_dst(ops)} = {self._fmt_fpu_src(ops)} / {self._fpu_dst(ops)}; {comment}")
+                d = self._fpu_dst(ops)
+                lines.append(f"{d} = FP_PC({self._fmt_fpu_src(ops)} / {d}); {comment}")
 
         elif m == 'fdivrp':
             d = self._fpu_popdst(ops)
-            lines.append(f"{{ double _v = fp_pop(); {d} = _v / {d}; }} {comment}")
+            lines.append(f"{{ double _v = fp_pop(); {d} = FP_PC(_v / {d}); }} {comment}")
 
         elif m == 'fchs':
             lines.append(f"_st[0] = -_st[0]; {comment}")
@@ -1927,14 +1938,14 @@ class Lifter:
                        else f"(double)(int32_t)MEM32({addr})")
                 op = {'fimul': '*', 'fiadd': '+', 'fisub': '-', 'fidiv': '/'}.get(m)
                 if op:
-                    lines.append(f"_st[0] = _st[0] {op} {src}; {comment}")
+                    lines.append(f"_st[0] = FP_PC(_st[0] {op} {src}); {comment}")
                 elif m == 'fisubr':
-                    lines.append(f"_st[0] = {src} - _st[0]; {comment}")
+                    lines.append(f"_st[0] = FP_PC({src} - _st[0]); {comment}")
                 else:
-                    lines.append(f"_st[0] = {src} / _st[0]; {comment}")
+                    lines.append(f"_st[0] = FP_PC({src} / _st[0]); {comment}")
 
         elif m == 'fsqrt':
-            lines.append(f"_st[0] = sqrt(_st[0]); {comment}")
+            lines.append(f"_st[0] = FP_PC(sqrt(_st[0])); {comment}")
 
         elif m == 'fxch':
             # capstone reports fxch st(N) as [st(0), st(N)]; swap st(0) with the
@@ -2404,16 +2415,20 @@ class Lifter:
                 lines.append(f"MEM16({addr}) = _fpu_cw; {comment}")
 
         elif m == 'fldcw':
+            # fp_set_cw, not a bare store: the host FPU's rounding mode follows
+            # the RC field, and FP_PC reads PC (recomp_types.h). Dungeon Siege
+            # runs in chop and single precision; rounded to nearest, its Skrit
+            # constants were a bit off Windows' and its net games incompatible.
             if ops and ops[0].type == X86_OP_MEM:
                 addr = self._fmt_mem_addr(ops[0].mem)
-                lines.append(f"_fpu_cw = MEM16({addr}); {comment}")
+                lines.append(f"fp_set_cw(MEM16({addr})); {comment}")
 
         elif m == 'fninit' or m == 'finit':
             # The control word goes back to 0x037F. A no-op here left the
             # runtime's own (Borland's 0x1332), and the classic FPU probe
             # (`fninit; fnstcw; and 0x103F; cmp 0x3F`) concluded there was no
             # FPU: kirikiri2 refused to start ("CPU family 4 or lesser").
-            lines.append(f"_fpu_cw = 0x037F; {comment}")
+            lines.append(f"fp_set_cw(0x037F); {comment}")
 
         elif m in MMX_BINOPS:
             expr = MMX_BINOPS[m].format(a=self._mm_read(ops[0]), b=self._mm_read(ops[1]))

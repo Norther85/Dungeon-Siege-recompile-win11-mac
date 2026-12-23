@@ -75,6 +75,7 @@ static void regs_load(const regs_t* r) {
     memcpy(g_st, r->st, sizeof g_st); g_fp_top = r->fp_top; g_fpu_cw = r->fpu_cw;
     memcpy(g_mm, r->mm, sizeof g_mm);
     memcpy(g_xmm, r->xmm, sizeof g_xmm); g_mxcsr = r->mxcsr;
+    fp_sync_rc(g_fpu_cw);     /* this host thread's rounding mode is the control word's RC */
 }
 
 /* ------------------------------------------------------------- machine lock */
