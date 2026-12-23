@@ -38,7 +38,7 @@ installer for Windows from your GOG library: both files,
 2. Open **Terminal**, type `bash` and a space, drag `build-mac.sh` from the
    project's folder into the window, and press Return.
 3. When it is done, Finder shows **Dungeon Siege.app**. Double-click it to
-   play, or drag it into Applications first.
+   play.
 
 The script gets the build tools itself. If [Homebrew](https://brew.sh) is
 missing it asks first, and Homebrew's own installer then asks for your Mac's
@@ -57,6 +57,38 @@ first time.
 `bash build-mac.sh --help` lists the rest. The app is for the Mac that built
 it: it is not signed for others, and it uses Homebrew's libraries.
 
+### Run it on the Mac
+
+The app has the game inside it and stays in the project's folder. It is **not**
+copied into Applications by itself.
+
+These commands are for Terminal, in the project's folder: type `cd` and a
+space, drag the folder into the window, and press Return. To start the app
+where it is:
+
+```bash
+open "ds-recomp/build-mac/Dungeon Siege.app"
+```
+
+To have it in Applications, drag it there, or let the script copy it and start
+it from there:
+
+```bash
+bash build-mac.sh --install --run
+```
+
+After that it starts like any other app, or with:
+
+```bash
+open "/Applications/Dungeon Siege.app"
+```
+
+The game's own options go behind `--args`. This one skips the intro videos:
+
+```bash
+open "/Applications/Dungeon Siege.app" --args nointro=true
+```
+
 ## Play it on Windows
 
 You need Windows 10 or 11 (64-bit), 4 GB of free space, and the game installed
@@ -69,21 +101,42 @@ from GOG.
    Microsoft's C++ build tools (several GB).
 3. When it is done, start the game as always, from GOG Galaxy or its shortcut.
 
-The recompiled program takes the place of `DungeonSiege.exe` in the game's
-folder. The original stays beside it as `DungeonSiege.original.exe`, and
-`build.cmd -Restore` puts it back. If the game is in `Program Files`,
-right-click `build.cmd` and choose **Run as administrator**. Without an
-installed game the script unpacks GOG's offline installer from Downloads; the
-game is then `extract\gog\DungeonSiege.exe` in the project's folder.
+If the game is in `Program Files`, right-click `build.cmd` and choose **Run as
+administrator**.
 
 | Option | |
 |---|---|
 | `-CheckOnly` | only say what is there and what is missing |
 | `-InstallMissing` | get what is missing without asking |
 | `-GameDir DIR` | the folder with `DungeonSiege.exe`, if it is not found |
-| `-NoInstall` | build only, and leave the game's folder alone |
+| `-NoInstall` | build only, and leave the game's folder alone; it prints how to start it |
 | `-Restore` | put the original program back |
 | `-Force` | redo every step; otherwise finished ones are skipped |
+
+### Run it on Windows
+
+Nothing has to be copied: the script has put the new program into the game's
+folder, in the place of `DungeonSiege.exe`. GOG Galaxy and the shortcut start
+it as before. In PowerShell, use the folder where your game is:
+
+```powershell
+cd "C:\GOG Games\Dungeon Siege"
+.\DungeonSiege.exe
+```
+
+The game's own options go behind the name: `.\DungeonSiege.exe fullscreen=false`
+plays in a window.
+
+The original program stays beside it as `DungeonSiege.original.exe`. To put it
+back, open the project's folder in Explorer, type `powershell` in the address
+bar, press Enter, and run:
+
+```powershell
+.\build.cmd -Restore
+```
+
+Without an installed game the script unpacks GOG's offline installer from
+Downloads. The game is then in the project's folder, in `extract\gog`.
 
 ## Multiplayer
 
@@ -104,10 +157,18 @@ All computers must be on the same network.
 
 - **The network question.** macOS asks once whether the game may use the local
   network, and Windows' firewall asks about private networks. Allow both.
-- **"Disabled".** GOG's release switches its Multiplayer button off. The
-  builds from this project switch it on again. The original game needs
-  `zonematch=true` at the end of its shortcut's target. The ZoneMatch button
-  itself stays disabled: Microsoft closed that service long ago.
+- **Nothing has to be built on Windows** to play with a Mac: GOG's original
+  game can do it. But its Multiplayer button says "disabled" unless it is
+  started like this, or with `zonematch=true` at the end of its shortcut's
+  target:
+
+  ```powershell
+  cd "C:\GOG Games\Dungeon Siege"
+  .\DungeonSiege.exe zonematch=true
+  ```
+
+  The builds from this project do not need that. The ZoneMatch button itself
+  stays disabled: Microsoft closed that service long ago.
 - **The game is not in the list.** Choose **Internet** instead of Network and
   type the host's address.
 - **Joining a match that is already running** works if its host allows it in
