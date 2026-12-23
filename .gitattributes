@@ -1,0 +1,5 @@
+# Windows line ends for the Windows scripts, also in the ZIP that GitHub makes;
+# Unix ones for the Mac's, also in a folder that was checked out on Windows.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.sh text eol=lf

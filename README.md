@@ -64,8 +64,9 @@ from GOG.
 
 1. Download this project (the green **Code** button, **Download ZIP**) and
    unpack it.
-2. Double-click `build.cmd`. It lists what is missing and asks before it gets
-   it: Python, and Microsoft's C++ build tools (several GB).
+2. Double-click `build.cmd`. (Windows may ask first whether to run a downloaded
+   file.) It lists what is missing and asks before it gets it: Python, and
+   Microsoft's C++ build tools (several GB).
 3. When it is done, start the game as always, from GOG Galaxy or its shortcut.
 
 The recompiled program takes the place of `DungeonSiege.exe` in the game's
