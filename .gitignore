@@ -1,11 +1,13 @@
 # Never commit the game or anything made from it (see README).
 cd/
 extract/
+/Dungeon Siege/
 ds-recomp/game
 ds-recomp/work/
 ds-recomp/src/recomp/gen/
 ds-recomp/build/
 ds-recomp/build-*/
+/build-*/
 *.exe
 *.EXE
 *.dll

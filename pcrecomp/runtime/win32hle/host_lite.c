@@ -173,6 +173,22 @@ static void regs_load(const regs_t *r) {
  * never lands on a chain the host walks. */
 #define GUEST_STACK (4u << 20)
 
+/* Static TLS (__declspec(thread)): the guest reads its block as
+ * fs:[2Ch][index]. A module with a TLS directory registers its template here
+ * (pe_loader.c) and each thread's TIB gets a copy, made when the thread first
+ * enters the machine. As native32 does it; TLS callbacks are not run. */
+#define MAX_TLS 8
+static struct { uint32_t start, end, zero; } g_tls[MAX_TLS];
+static int g_tls_n;
+int hle_tls_register(uint32_t start, uint32_t end, uint32_t zero, uint32_t index_va) {
+    if (g_tls_n >= MAX_TLS) return -1;
+    g_tls[g_tls_n].start = start, g_tls[g_tls_n].end = end, g_tls[g_tls_n].zero = zero;
+    if (index_va) MEM32(index_va) = (uint32_t)g_tls_n;
+    fprintf(stderr, "[tls] slot %d: template 0x%08X-0x%08X (+%u zero), index at 0x%08X\n",
+            g_tls_n, start, end, zero, index_va);
+    return g_tls_n++;
+}
+
 static uint32_t make_tib(uint32_t lo, uint32_t hi) {
     uint32_t *t = (uint32_t *)hle_alloc(0x1000);
     if (!t) hle_fatal("no guest memory for a thread block");
@@ -180,6 +196,19 @@ static uint32_t make_tib(uint32_t lo, uint32_t hi) {
     t[1]        = hi;                          /* StackBase                   */
     t[2]        = lo;                          /* StackLimit                  */
     t[0x18/4]   = hle_va(t);                   /* Self (fs:[0x18])            */
+    t[0x24/4]   = hle_thread_id();             /* ClientId.UniqueThread       */
+    if (g_tls_n) {
+        uint32_t *slots = (uint32_t *)hle_alloc(4 * MAX_TLS);
+        if (!slots) hle_fatal("no guest memory for a thread's TLS");
+        for (int i = 0; i < g_tls_n; i++) {
+            uint32_t n = g_tls[i].end - g_tls[i].start;
+            uint8_t *blk = (uint8_t *)hle_alloc(n + g_tls[i].zero + 16);
+            if (!blk) hle_fatal("no guest memory for a thread's TLS block");
+            memcpy(blk, hle_ptr(g_tls[i].start), n);
+            slots[i] = hle_va(blk);
+        }
+        t[0x2C/4] = hle_va(slots);             /* ThreadLocalStoragePointer   */
+    }
     return hle_va(t);
 }
 

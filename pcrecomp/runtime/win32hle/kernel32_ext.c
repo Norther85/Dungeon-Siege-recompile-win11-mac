@@ -161,6 +161,7 @@ static void k_ReadFile(void) {                           /* (h,buf,n,&read,ovl) 
         got += (uint32_t)r;
     }
     if (pr) *pr = got;
+    if (hle_filetrace()) fprintf(stderr, "[file] ReadFile fd=%d n=%u got=%u\n", fd, n, got);
     RET(1, 5);                                           /* EOF is success with 0 read */
 }
 static void k_WriteFile(void) {                          /* (h,buf,n,&written,ovl) */

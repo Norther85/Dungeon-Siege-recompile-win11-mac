@@ -80,8 +80,9 @@ static int trace(void) { if (g_trace < 0) g_trace = getenv("HLE_DDTRACE") != NUL
 typedef struct { uint32_t entries[256]; int refs; } pal_t;   /* PALETTEENTRY: r, g, b, flags */
 
 static surf_t *g_primary;
-static uint32_t g_vt_dd, g_vt_dd2, g_vt_dd4, g_vt_surf, g_vt_pal, g_vt_clip;
-static uint32_t g_dd, g_dd2, g_dd4;                      /* the one DirectDraw object, all three faces */
+static uint32_t g_vt_dd, g_vt_dd2, g_vt_dd4, g_vt_dd7, g_vt_surf, g_vt_pal, g_vt_clip;
+static uint32_t g_dd, g_dd2, g_dd4, g_dd7;               /* the one DirectDraw object, all four faces */
+static int g_creating_v7;                                /* CreateSurface through IDirectDraw7 */
 static volatile unsigned g_frame_seq;                    /* bumped when the primary may have changed */
 static int g_flipping;                                   /* marking the primary for a Flip */
 int hle_dd_flipping(void) { return g_flipping; }
@@ -161,6 +162,7 @@ static void put_desc(uint32_t d, surf_t *s) {
     if (s->ck_src) MEM32(d + 4) |= DDSD_CKSRCBLT, MEM32(d + 64) = s->ck_lo, MEM32(d + 68) = s->ck_hi;
     put_pf_surf(d + 72, s);
     MEM32(d + 104) = s->caps;
+    if (size >= 124) MEM32(d + 108) = s->caps2;
     if (s->mip_count) MEM32(d + 4) |= DDSD_MIPMAPCOUNT, MEM32(d + 24) = (uint32_t)s->mip_count;
 }
 
@@ -171,6 +173,7 @@ static uint32_t new_surface(int w, int h, int bpp, uint32_t caps, int primary) {
     s->px = s->own_px = (uint8_t *)hle_alloc((uint32_t)s->pitch * (uint32_t)h + SURF_TAIL);
     if (!s->px) hle_fatal("no guest memory for a %dx%d surface", w, h);
     masks(bpp, &s->rmask, &s->gmask, &s->bmask);
+    s->v7 = g_creating_v7;
     uint32_t o = hle_com_new(g_vt_surf, 12);
     MEM32(o + 8) = hle_va(s);
     s->self = o;
@@ -208,8 +211,13 @@ static void dd_QueryInterface(void) {                    /* (this, iid, &out) */
     if (d1 == 0x6C14DB80u || d1 == 0x00000000u) { MEM32(A32(2)) = g_dd, MEM32(g_dd + 4)++; RET(DD_OK, 3); }    /* IDirectDraw, IUnknown */
     if (d1 == 0xB3A6F3E0u) { MEM32(A32(2)) = g_dd2, MEM32(g_dd2 + 4)++; RET(DD_OK, 3); }                       /* IDirectDraw2 */
     if (d1 == 0x9C59509Au) { MEM32(A32(2)) = g_dd4, MEM32(g_dd4 + 4)++; RET(DD_OK, 3); }                       /* IDirectDraw4 */
+    if (d1 == 0x15E65EC0u) { MEM32(A32(2)) = g_dd7, MEM32(g_dd7 + 4)++; RET(DD_OK, 3); }                       /* IDirectDraw7 */
     {                                                    /* Direct3D (d3d.c) */
         uint32_t hle_d3d_query(const uint8_t *iid), out = hle_d3d_query(iid);
+        if (out) { MEM32(A32(2)) = out; RET(DD_OK, 3); }
+    }
+    {                                                    /* Direct3D 7 (d3d7.c) */
+        uint32_t hle_d3d7_query(const uint8_t *iid), out = hle_d3d7_query(iid);
         if (out) { MEM32(A32(2)) = out; RET(DD_OK, 3); }
     }
     if (hle_dd_qi_hook) {                                /* a host's */
@@ -237,6 +245,7 @@ static void dd_CreatePalette(void) {                     /* (this, flags, entrie
 }
 static void dd_CreateSurface(void) {                     /* (this, &DDSURFACEDESC, &out, outer) */
     uint32_t d = A32(1), fl = MEM32(d + 4), caps = fl & DDSD_CAPS ? MEM32(d + 104) : 0;
+    uint32_t caps2 = (fl & DDSD_CAPS) && MEM32(d) >= 124 ? MEM32(d + 108) : 0;
     int primary = (caps & DDSCAPS_PRIMARYSURFACE) != 0;
     int w = primary ? g_mode_w : (int)MEM32(d + 12), h = primary ? g_mode_h : (int)MEM32(d + 8);
     int bpp = !primary && (fl & DDSD_PIXELFORMAT) ? (int)MEM32(d + 72 + 12) : g_mode_bpp;
@@ -245,6 +254,7 @@ static void dd_CreateSurface(void) {                     /* (this, &DDSURFACEDES
     if (!primary && !(caps & 0x1000u)) caps |= DDSCAPS_OFFSCREENPLAIN;
     uint32_t o = new_surface(w, h, bpp, primary ? caps | DDSCAPS_VISIBLE | DDSCAPS_FRONTBUFFER : caps, primary);
     surf_t *s = S(o);
+    s->caps2 = caps2;
     if (!primary && (fl & DDSD_PIXELFORMAT)) {            /* keep the format asked for */
         uint32_t pf = d + 72;
         s->pf_flags = MEM32(pf + 4);
@@ -265,6 +275,7 @@ static void dd_CreateSurface(void) {                     /* (this, &DDSURFACEDES
             uint32_t mo = new_surface(mw, mh, bpp, caps, 0);
             surf_t *m = S(mo);
             m->pf_flags = s->pf_flags, m->rmask = s->rmask, m->gmask = s->gmask, m->bmask = s->bmask, m->amask = s->amask;
+            m->caps2 = caps2 | 0x00400000u;              /* DDSCAPS2_MIPMAPSUBLEVEL */
             m->mip_count = s->mip_count - k;
             prev->mip = m, prev = m;
         }
@@ -288,6 +299,11 @@ static void dd_CreateSurface(void) {                     /* (this, &DDSURFACEDES
         fprintf(stderr, "[ddraw] CreateSurface %dx%d %d bpp caps 0x%X%s -> 0x%08X\n", w, h, bpp, caps, primary ? " primary" : "", o);
     MEM32(A32(2)) = o;
     RET(DD_OK, 4);
+}
+static void dd7_CreateSurface(void) {                    /* the same, its surfaces IDirectDrawSurface7s */
+    g_creating_v7 = 1;
+    dd_CreateSurface();
+    g_creating_v7 = 0;
 }
 static void dd_DuplicateSurface(void) { RET(DDERR_UNSUPPORTED, 3); }
 
@@ -413,12 +429,33 @@ static void dd4_GetDeviceIdentifier(void) {              /* (this, &DDDEVICEIDEN
     RET(DD_OK, 3);
 }
 
+/* ---- IDirectDraw7's own ----
+ * DDDEVICEIDENTIFIER2: driver and description (512 each), the driver's
+ * version, vendor, device, subsystem and revision, a GUID, a WHQL level. The
+ * card a game is told of is a GeForce4 Ti 4600 on its last Windows XP
+ * driver: what a game of 2002 tested on, and knows to need no workarounds. */
+static void dd7_GetDeviceIdentifier(void) {              /* (this, &DDDEVICEIDENTIFIER2, flags) */
+    uint32_t d = A32(1);
+    if (!d) RET(DDERR_INVALIDPARAMS, 3);
+    memset(hle_ptr(d), 0, 1068);
+    strcpy((char *)hle_ptr(d), "nv4_disp.dll");
+    strcpy((char *)hle_ptr(d + 512), "NVIDIA GeForce4 Ti 4600");
+    MEM32(d + 1024) = 0x000A1BE8u, MEM32(d + 1028) = 0x0006000Eu;   /* 6.14.10.7144 */
+    MEM32(d + 1032) = 0x10DE, MEM32(d + 1036) = 0x0250, MEM32(d + 1040) = 0, MEM32(d + 1044) = 0xA3;
+    static const uint8_t guid[16] = { 0xD7, 0xB7, 0x8E, 0x66, 0x41, 0x10, 0x11, 0xCF, 0xA9, 0x29, 0x6E, 0x13, 0xA0, 0x5B, 0x2A, 0x77 };
+    memcpy(hle_ptr(d + 1048), guid, 16);
+    MEM32(d + 1064) = 1;                                 /* WHQL: certified */
+    RET(DD_OK, 3);
+}
+static void dd7_StartModeTest(void) { RET(DDERR_UNSUPPORTED, 4); }
+static void dd7_EvaluateMode(void) { RET(DDERR_UNSUPPORTED, 3); }
+
 /* ---- IDirectDrawSurface ---- */
 static void sf_QueryInterface(void) {
     const uint8_t *iid = (const uint8_t *)APTR(1);
     uint32_t d1 = *(const uint32_t *)iid;
     /* IUnknown, Surface, Surface2, Surface3, Surface4: the same object (one vtable is all four) */
-    if (d1 == 0 || d1 == 0x6C14DB81u || d1 == 0x57805885u || d1 == 0xDA044E00u || d1 == 0x0B2B8630u) {
+    if (d1 == 0 || d1 == 0x6C14DB81u || d1 == 0x57805885u || d1 == 0xDA044E00u || d1 == 0x0B2B8630u || d1 == 0x06675A80u) {
         MEM32(A32(2)) = A32(0); MEM32(A32(0) + 4)++; RET(DD_OK, 3);
     }
     {                                                    /* Direct3D's texture face (d3d.c) */
@@ -592,16 +629,17 @@ static void sf_DeleteAttachedSurface(void) {
     if (b && b == s->zbuf) release_zbuf(s); else s->back = NULL;
     RET(DD_OK, 3);
 }
-static void sf_EnumAttachedSurfaces(void) {              /* (this, ctx, callback) */
-    surf_t *s = S(A32(0));
-    if (s->back) {
-        uint32_t mark = hle_scratch_mark(), d = hle_scratch(27 * 4);
-        MEM32(d) = 108;
-        put_desc(d, s->back);
-        MEM32(s->back->self + 4)++;
-        uint32_t a[3] = { s->back->self, d, A32(1) };
-        hle_call_guest(A32(2), 3, a);
+static void sf_EnumAttachedSurfaces(void) {              /* (this, ctx, callback): the back buffer, z-buffer, next mipmap */
+    surf_t *s = S(A32(0)), *att[3] = { s->back, s->zbuf, s->mip };
+    for (int i = 0; i < 3; i++) {
+        if (!att[i]) continue;
+        uint32_t mark = hle_scratch_mark(), d = hle_scratch(31 * 4);
+        MEM32(d) = s->v7 ? 124 : 108;
+        put_desc(d, att[i]);
+        MEM32(att[i]->self + 4)++;
+        uint32_t a[3] = { att[i]->self, d, A32(1) }, more = hle_call_guest(A32(2), 3, a);
         hle_scratch_release(mark);
+        if (!more) break;                                /* DDENUMRET_CANCEL */
     }
     RET(DD_OK, 3);
 }
@@ -630,7 +668,15 @@ static void sf_GetAttachedSurface(void) {                /* (this, &caps, &out) 
 }
 static void sf_ok_2(void) { RET(DD_OK, 2); }
 static void sf_ok_1(void) { RET(DD_OK, 1); }
-static void sf_GetCaps(void) { if (A32(1)) MEM32(A32(1)) = S(A32(0))->caps; RET(DD_OK, 2); }
+static void sf_GetCaps(void) {
+    surf_t *s = S(A32(0));
+    uint32_t c = A32(1);
+    if (c) {
+        MEM32(c) = s->caps;
+        if (s->v7) MEM32(c + 4) = s->caps2, MEM32(c + 8) = 0, MEM32(c + 12) = 0;   /* DDSCAPS2 */
+    }
+    RET(DD_OK, 2);
+}
 static void sf_GetClipper(void) {
     surf_t *s = S(A32(0));
     if (!s->clipper) RET(DDERR_NOCLIPPERATTACHED, 2);
@@ -734,6 +780,10 @@ static void sf_FreePrivateData(void) { RET(DD_OK, 2); }
  * moves whenever its pixels or colour key do. */
 static void sf_GetUniquenessValue(void) { if (A32(1)) MEM32(A32(1)) = S(A32(0))->gen; RET(DD_OK, 2); }
 static void sf_ChangeUniquenessValue(void) { S(A32(0))->gen++; RET(DD_OK, 1); }
+/* IDirectDrawSurface7's own: a managed texture's priority and level of
+ * detail, which only steer a texture manager there is none of here. */
+static void sf_GetPriority(void) { if (A32(1)) MEM32(A32(1)) = 0; RET(DD_OK, 2); }
+static void sf_GetLOD(void) { if (A32(1)) MEM32(A32(1)) = 0; RET(DD_OK, 2); }
 
 /* ---- IDirectDrawPalette, IDirectDrawClipper ---- */
 static void pl_Release(void) {
@@ -804,6 +854,27 @@ static void vtables(void) {
         { "IDirectDraw4::RestoreAllSurfaces", dd4_RestoreAllSurfaces },
         { "IDirectDraw4::TestCooperativeLevel", dd4_TestCooperativeLevel },
         { "IDirectDraw4::GetDeviceIdentifier", dd4_GetDeviceIdentifier }, { 0, 0 } };
+    /* IDirectDraw7: IDirectDraw4's, its surfaces IDirectDrawSurface7s, a
+     * larger device identifier, and two mode tests at the end. */
+    static const win32hle_shim dd7[] = {
+        { "IDirectDraw7::QueryInterface", dd_QueryInterface }, { "IDirectDraw7::AddRef", hle_com_AddRef },
+        { "IDirectDraw7::Release", dd_Release }, { "IDirectDraw7::Compact", dd_Compact },
+        { "IDirectDraw7::CreateClipper", dd_CreateClipper }, { "IDirectDraw7::CreatePalette", dd_CreatePalette },
+        { "IDirectDraw7::CreateSurface", dd7_CreateSurface }, { "IDirectDraw7::DuplicateSurface", dd_DuplicateSurface },
+        { "IDirectDraw7::EnumDisplayModes", dd4_EnumDisplayModes }, { "IDirectDraw7::EnumSurfaces", dd_EnumSurfaces },
+        { "IDirectDraw7::FlipToGDISurface", dd_FlipToGDISurface }, { "IDirectDraw7::GetCaps", dd_GetCaps },
+        { "IDirectDraw7::GetDisplayMode", dd_GetDisplayMode }, { "IDirectDraw7::GetFourCCCodes", dd_GetFourCCCodes },
+        { "IDirectDraw7::GetGDISurface", dd_GetGDISurface }, { "IDirectDraw7::GetMonitorFrequency", dd_GetMonitorFrequency },
+        { "IDirectDraw7::GetScanLine", dd_GetScanLine }, { "IDirectDraw7::GetVerticalBlankStatus", dd_GetVerticalBlankStatus },
+        { "IDirectDraw7::Initialize", dd_Initialize }, { "IDirectDraw7::RestoreDisplayMode", dd_RestoreDisplayMode },
+        { "IDirectDraw7::SetCooperativeLevel", dd_SetCooperativeLevel }, { "IDirectDraw7::SetDisplayMode", dd2_SetDisplayMode },
+        { "IDirectDraw7::WaitForVerticalBlank", dd_WaitForVerticalBlank },
+        { "IDirectDraw7::GetAvailableVidMem", dd2_GetAvailableVidMem },
+        { "IDirectDraw7::GetSurfaceFromDC", dd4_GetSurfaceFromDC },
+        { "IDirectDraw7::RestoreAllSurfaces", dd4_RestoreAllSurfaces },
+        { "IDirectDraw7::TestCooperativeLevel", dd4_TestCooperativeLevel },
+        { "IDirectDraw7::GetDeviceIdentifier", dd7_GetDeviceIdentifier },
+        { "IDirectDraw7::StartModeTest", dd7_StartModeTest }, { "IDirectDraw7::EvaluateMode", dd7_EvaluateMode }, { 0, 0 } };
     static const win32hle_shim sf[] = {
         { "IDirectDrawSurface::QueryInterface", sf_QueryInterface }, { "IDirectDrawSurface::AddRef", hle_com_AddRef },
         { "IDirectDrawSurface::Release", sf_Release }, { "IDirectDrawSurface::AddAttachedSurface", sf_AddAttachedSurface },
@@ -832,6 +903,8 @@ static void vtables(void) {
         { "IDirectDrawSurface4::FreePrivateData", sf_FreePrivateData },
         { "IDirectDrawSurface4::GetUniquenessValue", sf_GetUniquenessValue },
         { "IDirectDrawSurface4::ChangeUniquenessValue", sf_ChangeUniquenessValue },
+        { "IDirectDrawSurface7::SetPriority", sf_ok_2 }, { "IDirectDrawSurface7::GetPriority", sf_GetPriority },
+        { "IDirectDrawSurface7::SetLOD", sf_ok_2 }, { "IDirectDrawSurface7::GetLOD", sf_GetLOD },
         { 0, 0 } };
     static const win32hle_shim pl[] = {
         { "IDirectDrawPalette::QueryInterface", hle_com_QueryInterface }, { "IDirectDrawPalette::AddRef", hle_com_AddRef },
@@ -847,13 +920,15 @@ static void vtables(void) {
     g_vt_dd = hle_com_vtable(dd);
     g_vt_dd2 = hle_com_vtable(dd2);
     g_vt_dd4 = hle_com_vtable(dd4);
+    g_vt_dd7 = hle_com_vtable(dd7);
     g_vt_surf = hle_com_vtable(sf);
     g_vt_pal = hle_com_vtable(pl);
     g_vt_clip = hle_com_vtable(cl);
     g_dd = hle_com_new(g_vt_dd, 12);
     g_dd2 = hle_com_new(g_vt_dd2, 12);
     g_dd4 = hle_com_new(g_vt_dd4, 12);
-    MEM32(g_dd + 4) = MEM32(g_dd2 + 4) = MEM32(g_dd4 + 4) = 0;   /* held by nobody until DirectDrawCreate: the last Release is 0 */
+    g_dd7 = hle_com_new(g_vt_dd7, 12);
+    MEM32(g_dd + 4) = MEM32(g_dd2 + 4) = MEM32(g_dd4 + 4) = MEM32(g_dd7 + 4) = 0;   /* held by nobody until DirectDrawCreate: the last Release is 0 */
 }
 
 static void x_DirectDrawCreate(void) {                   /* (guid, &out, outer) */
@@ -870,7 +945,34 @@ static void x_DirectDrawEnumerateA(void) {               /* (callback, ctx): the
     RET(DD_OK, 2);
 }
 
+/* DirectX 7's: DirectDrawCreateEx (guid, &out, iid, outer) hands out the
+ * face the iid asks for, IDirectDraw7 for a DirectX 7 game; and
+ * DirectDrawEnumerateExA (callback, ctx, flags) the primary display, to a
+ * callback that also takes the monitor. */
+static void x_DirectDrawCreateEx(void) {
+    vtables();
+    uint32_t iid = A32(2), d1 = iid ? MEM32(iid) : 0x15E65EC0u;
+    uint32_t o = d1 == 0x15E65EC0u ? g_dd7 : d1 == 0x9C59509Au ? g_dd4 : d1 == 0xB3A6F3E0u ? g_dd2 : d1 == 0x6C14DB80u ? g_dd : 0;
+    if (!o) {
+        char s[40];
+        hle_guid_string((const uint8_t *)hle_ptr(iid), s);
+        fprintf(stderr, "[ddraw] DirectDrawCreateEx(%s): not served\n", s);
+        RET(0x80004002u, 4);
+    }
+    MEM32(o + 4)++;
+    MEM32(A32(1)) = o;
+    RET(DD_OK, 4);
+}
+static void x_DirectDrawEnumerateExA(void) {
+    static uint32_t desc, name;
+    if (!desc) desc = hle_guest_strdup("Primary Display Driver"), name = hle_guest_strdup("display");
+    uint32_t a[5] = { 0, desc, name, A32(1), 0 };
+    if (A32(0)) hle_call_guest(A32(0), 5, a);
+    RET(DD_OK, 3);
+}
+
 const win32hle_shim win32hle_ddraw[] = {
     { "DirectDrawCreate", x_DirectDrawCreate }, { "DirectDrawEnumerateA", x_DirectDrawEnumerateA },
+    { "DirectDrawCreateEx", x_DirectDrawCreateEx }, { "DirectDrawEnumerateExA", x_DirectDrawEnumerateExA },
     { 0, 0 }
 };

@@ -359,6 +359,45 @@ void *hle_heap_realloc(void *u, uint32_t n, int zero) {
     hle_heap_free(u);
     return p;
 }
+
+/* [va, va+n) lies in reserved memory (what IsBadReadPtr would let through,
+ * protections aside). */
+int hle_vm_mapped(uint32_t va, uint32_t n) {
+    uint64_t lo = va, hi = (uint64_t)va + (n ? n : 1);
+    int ok = 0;
+    pthread_mutex_lock(&g_mem_lock);
+    for (int i = 0; i < g_nrng && !ok; i++)
+        if (lo >= g_rng[i].lo && hi <= g_rng[i].hi) ok = 1;
+    pthread_mutex_unlock(&g_mem_lock);
+    return ok;
+}
+
+/* Host protection over the host pages that cover [va, va+size) (PROT_*
+ * values): a host that models Windows' reserve and commit (a game that pages
+ * its files in from its own fault handler) turns pages on and off with it.
+ * Host pages can be larger than the guest's 4 KB; the caller decides what a
+ * shared host page gets. 0 on success. */
+int hle_vm_protect(uint32_t va, uint32_t size, int prot) {
+    uint64_t lo = va & ~(uint64_t)(g_host_page - 1);
+    uint64_t hi = ((uint64_t)va + size + g_host_page - 1) & ~(uint64_t)(g_host_page - 1);
+    return mprotect(host((uint32_t)lo), (size_t)(hi - lo), prot);
+}
+size_t hle_vm_host_page(void) { hle_mem_init(); return g_host_page; }
+#endif
+
+#ifdef HLE_FLAT
+int hle_vm_mapped(uint32_t va, uint32_t n) { (void)n; return va >= 0x10000u; }
+int hle_vm_protect(uint32_t va, uint32_t size, int prot) {
+#ifdef __EMSCRIPTEN__
+    (void)va, (void)size, (void)prot;
+    return 0;
+#else
+    size_t pg = (size_t)getpagesize();
+    uintptr_t lo = (uintptr_t)va & ~(uintptr_t)(pg - 1), hi = ((uintptr_t)va + size + pg - 1) & ~(uintptr_t)(pg - 1);
+    return mprotect((void *)lo, hi - lo, prot);
+#endif
+}
+size_t hle_vm_host_page(void) { return (size_t)getpagesize(); }
 #endif
 
 /* ================================================================ both */

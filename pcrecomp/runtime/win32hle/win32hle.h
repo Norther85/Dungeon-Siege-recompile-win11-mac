@@ -78,6 +78,9 @@ void     hle_mem_init(void);                            /* map the guest block; 
 uint32_t hle_vm_reserve(uint32_t va, uint32_t size);
 void     hle_vm_release(uint32_t va, uint32_t size);
 void     hle_vm_zero(uint32_t va, uint32_t size);       /* decommit: reads as zero again */
+int      hle_vm_mapped(uint32_t va, uint32_t n);        /* [va, va+n) is reserved guest memory */
+int      hle_vm_protect(uint32_t va, uint32_t size, int prot);   /* PROT_* over the host pages covering it; 0 ok */
+size_t   hle_vm_host_page(void);                        /* the host's page size (16 KB on Apple silicon) */
 /* The heap every Heap/Local/Global block comes from: a 16-byte header before
  * each block holds its size. */
 void    *hle_heap_alloc(uint32_t n, int zero);
@@ -145,6 +148,14 @@ uint64_t hle_mono_ns(void);                      /* CLOCK_MONOTONIC in ns */
 uint64_t hle_ticks(void);
 uint64_t hle_ticks_ns(uint64_t ticks);
 void hle_tsc_calibrate(void);
+
+/* Static TLS: a module's template [start, end) plus zero bytes, copied into
+ * each thread's block (fs:[2Ch][slot]); the slot is written at index_va.
+ * pe_loader.c calls it for an image with a TLS directory. Returns the slot. */
+int hle_tls_register(uint32_t start, uint32_t end, uint32_t zero, uint32_t index_va);
+/* The host stack each guest thread (CreateThread) runs on: lifted calls nest
+ * on it as deep as the guest's do. 0 leaves the system's default. */
+extern size_t hle_thread_host_stack;
 
 /* ---- native -> guest ----
  * Run a lifted function (window proc, dialog proc, thread start, timer) from
@@ -283,6 +294,13 @@ int   hle_exe_path(char *out, size_t n);           /* this program's own path (t
  * The host adds its main image (main_image 1); LoadLibraryA adds DLLs. A
  * NULL module is the main image. */
 int      hle_module_add(const char *guest_path, uint32_t base, uint32_t rsrc_rva, uint32_t rsrc_size, int main_image);
+/* A DLL the host answers from its shims, as a system DLL (LoadLibraryA gives a
+ * pseudo-module, GetProcAddress looks the name up), even if the game ships it. */
+int      hle_module_system_add(const char *name);
+/* A DLL LoadLibraryA reports missing (ERROR_MOD_NOT_FOUND) though the game ships it: one whose
+ * code would have to run (it is mapped, not run), when the game copes with the DLL missing
+ * better than with it there and nothing to call in it. */
+int      hle_module_refuse(const char *name);
 uint32_t hle_find_resource(uint32_t hmod, uint32_t name, uint32_t type);   /* HRSRC, or 0 */
 uint32_t hle_resource_data(uint32_t hmod, uint32_t hrsrc, uint32_t *size); /* its bytes' VA */
 int      hle_load_string(uint32_t hmod, uint32_t id, char *buf, int n);
@@ -311,6 +329,12 @@ extern void (*hle_gdi_window_hook)(void);              /* called after a blit to
 uint32_t hle_gdi_dib_section(const uint8_t *bmi, uint32_t **bits);   /* CreateDIBSection from the host side */
 uint32_t hle_gdi_make_dib(int w, int h, int bpp, uint8_t *bits, int topdown, const uint32_t *ctab, int ncolors, int is555);
 void     hle_gdi_release_dc(uint32_t hdc);
+extern const win32hle_shim win32hle_eh[];             /* guest C++ and SEH exceptions (eh_hle.c) */
+/* An exception the host found (an access violation in guest memory) offered
+ * to the guest's __try frames as if the instruction at `at` raised it: 1 if a
+ * handler asked to continue; one that takes it does not return. */
+int  hle_seh_raise(uint32_t code, uint32_t at, uint32_t n, const uint32_t *info);
+extern void (*hle_unhandled_hook)(uint32_t code, uint32_t n, const uint32_t *info);   /* no guest frame took it */
 extern const win32hle_shim win32hle_user32[];
 extern const win32hle_shim win32hle_winmm[];
 extern const win32hle_shim win32hle_lz32[];          /* LZOpenFileA & co: SZDD expanded in memory (lz32.c) */
@@ -347,6 +371,7 @@ void hle_audio_stream_gain(int id, float gain);
 void hle_audio_stream_close(int id);
 int  hle_file_fd(uint32_t handle);                    /* a file HANDLE's descriptor, or -1 */
 extern const win32hle_shim win32hle_mss[];            /* Miles: file helpers, an MP3 ASI codec on ffmpeg (mss.c) */
+extern const win32hle_shim win32hle_mss6[];           /* Miles 6: samples, 3D, streams, timers on the audio streams (mss6.c) */
 extern const win32hle_shim win32hle_bink[];           /* binkw32 on ffmpeg (bink.c; stubs without HLE_WITH_FFMPEG) */
 /* The SDL2 display and input for a DirectDraw game (screen.c): installs
  * itself as the pump hook. headless: no window (a script drives input). */

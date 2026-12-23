@@ -7,6 +7,15 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- `win32hle/dpnet`: DirectPlay 8 (client/server) for a host without DirectPlay, on Microsoft's
+  own protocol: a recompiled game hosts and joins sessions with players on Microsoft's
+  `dpnet.dll`. The protocol library is DPNet, public domain; `dplay8.cpp` puts it behind
+  `IDirectPlay8Client`, `IDirectPlay8Server` and `IDirectPlay8Address`. Opt-in: a host compiles
+  the folder in. Pilot: Dungeon Siege, a Mac with Windows in CrossOver, either one hosting.
+- `win32hle`: Direct3D 7 (`d3d7.c`: the fixed-function vertex pipeline in C, two texture stages
+  drawn by `d3d_metal.m`), Miles Sound System 6 (`mss6.c`), guest C++ and structured exceptions
+  (`eh_hle.c`), static TLS, a PE file's version resource, and Bink movies in guest memory. Pilot:
+  Dungeon Siege on arm64 macOS.
 - `native32`: the twelve `_libm_sse2_*_precise` imports (MSVC 2012+'s SSE2 math: argument in
   `xmm0`, the exponent in `xmm1` for pow, the result in `xmm0`, nothing on the stack) run inside
   the lifted model, as `_CIpow` and friends already did (`x87crt.c`). The bridge passes only stack

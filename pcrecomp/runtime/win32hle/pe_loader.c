@@ -94,6 +94,18 @@ static int pe_map_at(const char *path, pe_image *img, int anywhere) {
         recomp_pe_relocate(base, r.VirtualAddress, r.Size, (int32_t)(base - image_base));
     }
 
+    /* Static TLS (__declspec(thread)): the guest reads its block as
+     * fs:[2Ch][index]. The directory, already relocated, names the template
+     * and where the index goes; each thread's TIB gets a copy (host_lite.c).
+     * Only a directory that lies inside the image is taken. */
+    pe_data_dir td = opt->DataDirectory[PE_DIR_TLS];
+    if (td.VirtualAddress && td.Size >= 24 && td.VirtualAddress < span) {
+        uint32_t t = base + td.VirtualAddress;
+        uint32_t start = MEM32(t), end = MEM32(t + 4), index = MEM32(t + 8), zero = MEM32(t + 16);
+        if (start - base < span && end - base <= span && end >= start && index - base < span)
+            hle_tls_register(start, end, zero, index);
+    }
+
     img->base = base;
     img->image_base = image_base;
     img->span = span;

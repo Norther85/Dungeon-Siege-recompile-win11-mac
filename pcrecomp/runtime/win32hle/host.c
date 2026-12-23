@@ -10,10 +10,15 @@
 #include "pe_loader.h"
 #include "host.h"
 
+/* DirectPlay 8 (dpnet/dplay8.cpp) is C++ and built in by the games that use it: its definition
+ * takes the place of this one. (macOS does not link a weak reference to nothing.) */
+__attribute__((weak)) void hle_dplay8_register_com(void) {}
+
 static pe_image g_img;
 static int      g_booted;
 
 void recomp_host_init(void) {
+    win32hle_register(win32hle_eh);          /* first: its RaiseException is the one that dispatches */
     win32hle_register(win32hle_kernel32);
     win32hle_register(win32hle_kernel32_ext);
     win32hle_register(win32hle_kernel32_crt);
@@ -31,8 +36,10 @@ void recomp_host_init(void) {
     win32hle_register(win32hle_ddraw);
     win32hle_register(win32hle_dinput);
     win32hle_register(win32hle_bink);
+    win32hle_register(win32hle_mss6);
     win32hle_register(win32hle_mss);
     hle_dsound_register_com();
+    hle_dplay8_register_com();               /* dpnet/dplay8.cpp, where it is built in */
 }
 
 static int boot(const char *path, uint32_t (*resolve)(const char *)) {

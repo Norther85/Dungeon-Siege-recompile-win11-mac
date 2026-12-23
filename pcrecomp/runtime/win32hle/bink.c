@@ -4,8 +4,10 @@
  *
  * A game links binkw32.dll and calls it by its decorated names
  * (_BinkOpen@8, ...); the DLL's code is not lifted, so its API is answered
- * here: libavformat reads the .bik (a file name, or with BINKFILEHANDLE a
- * file handle the game positioned itself, at a movie inside an archive),
+ * here: libavformat reads the .bik (a file name; with BINKFILEHANDLE a
+ * file handle the game positioned itself, at a movie inside an archive; or
+ * with BINKFROMMEMORY the movie's bytes in guest memory, as Dungeon Siege
+ * passes them from its memory-mapped tank),
  * libavcodec decodes its video and audio, BinkCopyToBuffer converts a frame
  * into the game's surface, and the sound goes to the DirectSound mixer as a
  * stream (dsound.c), started with the movie and paced by its frame rate.
@@ -25,6 +27,7 @@
 #include "win32hle.h"
 
 #define BINKFILEHANDLE 0x00800000u
+#define BINKFROMMEMORY 0x04000000u   /* the name is a pointer to the movie's bytes */
 
 static const char *g_error = "";
 static void k_GetError(void) {                           /* a copy in guest memory, made once per message */
@@ -317,6 +320,8 @@ typedef struct {
     /* ours */
     int fd;
     int64_t base;                 /* where the movie starts in the file */
+    const uint8_t *mem;           /* BINKFROMMEMORY: the movie in guest memory */
+    int64_t mem_size, mem_pos;
     AVFormatContext *fmt;
     AVIOContext *io;
     AVCodecContext *vdec, *adec;
@@ -328,15 +333,31 @@ typedef struct {
     int paused, have_frame, done;
     uint32_t start_ms, paused_at;
     float volume;
+    uint32_t decoded, copied, copy_flags, copy_pitch, copy_h;   /* for the line at close */
 } bink_t;
 
 static int io_read(void *opaque, uint8_t *buf, int n) {
     bink_t *b = (bink_t *)opaque;
+    if (b->mem) {
+        int64_t left = b->mem_size - b->mem_pos;
+        if (left <= 0) return AVERROR_EOF;
+        if (n > left) n = (int)left;
+        memcpy(buf, b->mem + b->mem_pos, (size_t)n);
+        b->mem_pos += n;
+        return n;
+    }
     ssize_t r = read(b->fd, buf, (size_t)n);
     return r > 0 ? (int)r : AVERROR_EOF;
 }
 static int64_t io_seek(void *opaque, int64_t off, int whence) {
     bink_t *b = (bink_t *)opaque;
+    if (b->mem) {
+        if (whence == AVSEEK_SIZE) return b->mem_size;
+        whence &= ~AVSEEK_FORCE;
+        int64_t to = whence == SEEK_SET ? off : whence == SEEK_CUR ? b->mem_pos + off : b->mem_size + off;
+        if (to < 0 || to > b->mem_size) return -1;
+        return b->mem_pos = to;
+    }
     if (whence == AVSEEK_SIZE) return -1;
     whence &= ~AVSEEK_FORCE;
     if (whence == SEEK_SET) off += b->base;
@@ -345,6 +366,9 @@ static int64_t io_seek(void *opaque, int64_t off, int whence) {
 }
 
 static void close_bink(bink_t *b) {
+    if (b->decoded || b->copied)
+        fprintf(stderr, "[bink] closed: %u frames decoded, %u copied (surface type %u, flags %08X, pitch %u, %u rows)\n",
+                b->decoded, b->copied, b->copy_flags & 0xF, b->copy_flags, b->copy_pitch, b->copy_h);
     if (b->stream >= 0) hle_audio_stream_close(b->stream);
     if (b->swr) swr_free(&b->swr);
     if (b->vdec) avcodec_free_context(&b->vdec);
@@ -386,7 +410,19 @@ static void k_Open(void) {                               /* (name or handle, fla
     uint32_t flags = A32(1);
     bink_t *b = (bink_t *)hle_alloc(sizeof *b);          /* the guest reads its leading fields */
     b->stream = -1, b->volume = 1.0f, b->fd = -1;
-    if (flags & BINKFILEHANDLE) {
+    if (flags & BINKFROMMEMORY) {
+        /* "BIK" and a version letter, then the file's size less these 8 */
+        const uint8_t *m = (const uint8_t *)APTR(0);
+        if (!A32(0) || memcmp(m, "BIK", 3) != 0) {
+            g_error = "not a Bink movie";
+            fprintf(stderr, "[bink] open: no Bink movie at %08X: skipped\n", A32(0));
+            hle_free(b);
+            RET(0, 2);
+        }
+        uint32_t size;
+        memcpy(&size, m + 4, 4);
+        b->mem = m, b->mem_size = (int64_t)size + 8, b->mem_pos = 0;
+    } else if (flags & BINKFILEHANDLE) {
         b->fd = hle_file_fd(A32(0));
         b->base = b->fd >= 0 ? lseek(b->fd, 0, SEEK_CUR) : 0;
     } else {
@@ -395,13 +431,20 @@ static void k_Open(void) {                               /* (name or handle, fla
         b->fd = open(path, O_RDONLY | O_CLOEXEC);
     }
     b->OpenFlags = flags;
-    if (b->fd < 0) { g_error = "cannot open the movie"; hle_free(b); RET(0, 2); }
+    if (b->fd < 0 && !b->mem) {
+        g_error = "cannot open the movie";
+        if (flags & BINKFILEHANDLE) fprintf(stderr, "[bink] open: handle %08X is no file here: skipped\n", A32(0));
+        else fprintf(stderr, "[bink] open: cannot open \"%s\": skipped\n", ASTR(0));
+        hle_free(b);
+        RET(0, 2);
+    }
     b->io = avio_alloc_context((uint8_t *)av_malloc(65536), 65536, 0, b, io_read, NULL, io_seek);
     b->fmt = avformat_alloc_context();
     b->fmt->pb = b->io;
     const AVInputFormat *bik = av_find_input_format("bink");
     if (avformat_open_input(&b->fmt, NULL, bik, NULL) < 0 || avformat_find_stream_info(b->fmt, NULL) < 0) {
         g_error = "not a Bink movie";
+        fprintf(stderr, "[bink] open: not a Bink movie (at offset %lld): skipped\n", (long long)b->base);
         b->fmt = NULL;
         close_bink(b);
         RET(0, 2);
@@ -446,6 +489,7 @@ static void k_Close(void) { if (A32(0)) close_bink((bink_t *)APTR(0)); RETV(1); 
 static void k_DoFrame(void) {                            /* decode the current frame */
     bink_t *b = (bink_t *)APTR(0);
     b->have_frame = decode_frame(b);
+    b->decoded += (uint32_t)b->have_frame;
     b->LastFrameNum = b->FrameNum;
     RET(0, 1);
 }
@@ -495,7 +539,9 @@ static void k_CopyToBuffer(void) {
     uint8_t *dst = (uint8_t *)APTR(1);
     int pitch = (int)A32(2), dh = (int)A32(3), dx = (int)A32(4), dy = (int)A32(5), type = (int)(A32(6) & 0xF);
     AVFrame *f = b->frame;
+    b->copy_flags = A32(6), b->copy_pitch = (uint32_t)pitch, b->copy_h = (uint32_t)dh;
     if (!b->have_frame || !dst || f->format != AV_PIX_FMT_YUV420P) RET(0, 7);
+    b->copied++;
     int w = f->width, h = f->height;
     for (int y = 0; y < h && dy + y < dh; y++) {
         const uint8_t *Y = f->data[0] + y * f->linesize[0], *U = f->data[1] + (y / 2) * f->linesize[1], *V = f->data[2] + (y / 2) * f->linesize[2];

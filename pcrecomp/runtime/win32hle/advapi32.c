@@ -9,6 +9,7 @@
  * (hle_reg_load/hle_reg_save: one "key\name=type:value" per line).
  */
 #define _GNU_SOURCE
+#include <ctype.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -239,10 +240,143 @@ static void c_ret0_2(void) { RET(0, 2); }
 static void c_ret0_3(void) { RET(0, 3); }
 static void c_ret0_4(void) { RET(0, 4); }
 
-/* ---- VERSION: no version resources here ---- */
-static void v_GetFileVersionInfoSizeA(void) { if (A32(1)) MEM32(A32(1)) = 0; hle_set_last_error(1813u); RET(0, 2); }
-static void v_GetFileVersionInfoA(void) { hle_set_last_error(1813u); RET(0, 4); }
-static void v_VerQueryValueA(void) { if (A32(3)) MEM32(A32(3)) = 0; RET(0, 4); }
+/* ---- VERSION: a PE file's own VS_VERSIONINFO, read from the file ----
+ * Laid out as Windows lays it out for the A calls: the resource, "FE2X", then
+ * as much room again, where VerQueryValueA puts a string value converted to
+ * ANSI (at the same offset as the UTF-16 one). Games read their own version
+ * here; Dungeon Siege drops the tanks that need a newer one than it finds. */
+#define ERROR_RESOURCE_DATA_NOT_FOUND 1812u
+#define ERROR_RESOURCE_TYPE_NOT_FOUND 1813u
+
+static uint32_t rd32(const uint8_t *p) { return p[0] | p[1] << 8 | p[2] << 16 | (uint32_t)p[3] << 24; }
+static uint32_t rd16(const uint8_t *p) { return p[0] | p[1] << 8; }
+
+/* The first RT_VERSION resource of the PE file `name` (a guest path), as a
+ * malloc'd block, or NULL. */
+static uint8_t *version_resource(const char *name, uint32_t *len) {
+    char host[1024];
+    uint8_t h[0x400], *sec = NULL, *out = NULL;
+    if (!name || !hle_host_path(name, host, sizeof host)) return NULL;
+    FILE *f = fopen(host, "rb");
+    if (!f) return NULL;
+    size_t got = fread(h, 1, sizeof h, f);
+    uint32_t pe = got >= 0x40 ? rd32(h + 0x3C) : 0;
+    if (pe + 24 > got || memcmp(h + pe, "PE\0\0", 4) != 0) goto done;
+    uint32_t nsec = rd16(h + pe + 6), optsz = rd16(h + pe + 20), opt = pe + 24;
+    uint32_t dirs = opt + (rd16(h + opt) == 0x20B ? 112u : 96u);
+    if (dirs + 24 > got) goto done;
+    uint32_t rva = rd32(h + dirs + 16);                  /* IMAGE_DIRECTORY_ENTRY_RESOURCE */
+    if (!rva) goto done;
+    uint32_t sva = 0, ssize = 0, soff = 0;
+    for (uint32_t i = 0, t = opt + optsz; i < nsec && t + 40 <= got; i++, t += 40) {
+        uint32_t va = rd32(h + t + 12), vs = rd32(h + t + 8), raw = rd32(h + t + 16);
+        if (rva >= va && rva < va + (vs > raw ? vs : raw)) { sva = va, ssize = raw, soff = rd32(h + t + 20); break; }
+    }
+    if (!ssize || ssize > (64u << 20) || !(sec = (uint8_t *)malloc(ssize)) ||
+        fseek(f, (long)soff, SEEK_SET) != 0 || fread(sec, 1, ssize, f) != ssize) goto done;
+    uint32_t root = rva - sva, dir = root;
+    /* type 16, then the first name, then the first language */
+    for (int level = 0; level < 3; level++) {
+        if (dir + 16 > ssize) goto done;
+        uint32_t n = rd16(sec + dir + 12) + rd16(sec + dir + 14), next = 0;
+        for (uint32_t e = 0; e < n && dir + 16 + e * 8 + 8 <= ssize; e++) {
+            const uint8_t *ent = sec + dir + 16 + e * 8;
+            if (level == 0 && rd32(ent) != 16u) continue;
+            next = rd32(ent + 4);
+            break;
+        }
+        if (!next || (level < 2) != !!(next & 0x80000000u)) goto done;
+        dir = root + (next & 0x7FFFFFFFu);
+    }
+    if (dir + 8 > ssize) goto done;
+    uint32_t drva = rd32(sec + dir), dsize = rd32(sec + dir + 4);
+    if (drva < sva || drva - sva + (uint64_t)dsize > ssize || dsize < 6) goto done;
+    if ((out = (uint8_t *)malloc(dsize))) memcpy(out, sec + (drva - sva), dsize), *len = dsize;
+done:
+    free(sec);
+    fclose(f);
+    return out;
+}
+
+static void v_GetFileVersionInfoSizeA(void) {           /* (name, &handle) */
+    uint32_t n = 0;
+    uint8_t *r = version_resource(ASTR(0), &n);
+    if (A32(1)) MEM32(A32(1)) = 0;
+    if (!r) { hle_set_last_error(ERROR_RESOURCE_TYPE_NOT_FOUND); RET(0, 2); }
+    uint32_t len = rd16(r);
+    free(r);
+    RET((len < n ? len : n) * 2u + 4u, 2);
+}
+
+static void v_GetFileVersionInfoA(void) {               /* (name, handle, len, data) */
+    uint32_t n = 0, cap = A32(2), data = A32(3);
+    uint8_t *r = version_resource(ASTR(0), &n);
+    if (!r || !data) { free(r); hle_set_last_error(ERROR_RESOURCE_TYPE_NOT_FOUND); RET(0, 4); }
+    uint32_t len = rd16(r) < n ? rd16(r) : n;
+    memcpy(hle_ptr(data), r, len < cap ? len : cap);
+    if (cap > len) memcpy(hle_ptr(data + len), "FE2X", cap - len < 4 ? cap - len : 4);
+    free(r);
+    RET(1, 4);
+}
+
+/* VS_VERSIONINFO nodes: wLength, wValueLength, wType, the UTF-16 key, then
+ * the value and the children, each on a 4-byte boundary of the block. */
+static uint32_t vnode_value(uint32_t blk, uint32_t node) {
+    uint32_t k = node + 6;
+    while (MEM16(k)) k += 2;
+    return blk + ((k + 2 - blk + 3) & ~3u);
+}
+static uint32_t vnode_children(uint32_t blk, uint32_t node) {
+    uint32_t vlen = MEM16(node + 2) * (MEM16(node + 4) ? 2u : 1u);
+    return blk + ((vnode_value(blk, node) + vlen - blk + 3) & ~3u);
+}
+static int vkey_is(uint32_t node, const char *key, size_t n) {
+    uint32_t k = node + 6;
+    for (size_t i = 0; i < n; i++, k += 2) {
+        uint32_t c = MEM16(k);
+        if (c > 0x7F || tolower((int)c) != tolower((unsigned char)key[i])) return 0;
+    }
+    return MEM16(k) == 0;
+}
+
+static void v_VerQueryValueA(void) {                    /* (block, sub, &ptr, &len) */
+    uint32_t blk = A32(0), pp = A32(2), pl = A32(3);
+    const char *sub = ASTR(1);
+    if (!blk) RET(0, 4);
+    if (MEM8(blk + 4) >= ' ') {                        /* a 16-bit (ANSI) block: none here */
+        if (pl) MEM32(pl) = 0;
+        RET(0, 4);
+    }
+    uint32_t node = blk;
+    for (const char *c = sub ? sub : ""; *c;) {
+        if (*c == '\\') { c++; continue; }
+        size_t n = strcspn(c, "\\");
+        uint32_t end = node + MEM16(node), ch = vnode_children(blk, node), found = 0;
+        while (ch + 6 <= end && MEM16(ch)) {
+            if (vkey_is(ch, c, n)) { found = ch; break; }
+            ch = blk + ((ch + MEM16(ch) - blk + 3) & ~3u);
+        }
+        if (!found) {
+            if (pl) MEM32(pl) = 0;
+            hle_set_last_error(ERROR_RESOURCE_TYPE_NOT_FOUND);
+            RET(0, 4);
+        }
+        node = found, c += n;
+    }
+    uint32_t val = vnode_value(blk, node), vlen = MEM16(node + 2);
+    if (MEM16(node + 4) && vlen) {                     /* text: its ANSI copy past the block */
+        uint32_t pos = val - blk, total = MEM16(blk), dst = blk + total + 4u + pos, i = 0;
+        for (; i < vlen && pos + i < total; i++) {
+            uint32_t w = MEM16(val + 2 * i);
+            MEM8(dst + i) = (uint8_t)(w < 0x100 ? w : '?');
+            if (!w) { i++; break; }
+        }
+        val = dst, vlen = i;
+    }
+    if (pp) MEM32(pp) = val;
+    if (pl) MEM32(pl) = vlen;
+    RET(1, 4);
+}
 
 /* ---- SHELL32 ---- */
 static void s_FindExecutableA(void) { if (A32(2)) MEM8(A32(2)) = 0; RET(31u, 3); }   /* SE_ERR_NOASSOC */

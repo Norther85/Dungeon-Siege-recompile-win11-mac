@@ -27,6 +27,8 @@ typedef struct surf {
     uint32_t argb_gen;                   /* the gen it was made at; 0: none */
     void *gpu;                           /* a GPU renderer's record of it (d3d_gpu.h) */
     int argb_w, argb_h;                  /* the size it was made at (SetSurfaceDesc can change the surface's) */
+    int v7;                              /* made through IDirectDraw7: its descriptions are DDSURFACEDESC2, its caps DDSCAPS2 */
+    uint32_t caps2;                      /* DDSCAPS2.dwCaps2 it was created with (TEXTUREMANAGE...) */
 } surf_t;
 
 /* The surface behind a DirectDraw surface object, or NULL if obj is not one. */

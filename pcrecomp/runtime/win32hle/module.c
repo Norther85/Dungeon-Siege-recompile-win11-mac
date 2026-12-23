@@ -80,14 +80,51 @@ void hle_set_module_path(const char *real) {
     else hle_module_add(g, 0x00400000u, 0, 0, 1);
 }
 
+/* More DLLs a host answers itself (a game's dbghelp, its sound library):
+ * pseudo-modules like the system's, even when the game folder has the file. */
+#define MAX_HOST_SYSTEM 16
+static char g_host_system[MAX_HOST_SYSTEM][32];
+static int g_host_system_n;
+int hle_module_system_add(const char *name) {
+    if (g_host_system_n >= MAX_HOST_SYSTEM) return -1;
+    size_t k = 0;
+    for (; name[k] && name[k] != '.' && k + 1 < sizeof g_host_system[0]; k++)
+        g_host_system[g_host_system_n][k] = (char)(name[k] >= 'A' && name[k] <= 'Z' ? name[k] + 32 : name[k]);
+    g_host_system[g_host_system_n][k] = 0;
+    return g_host_system_n++;
+}
+
+/* DLLs the host says are missing though the game ships them (hle_module_refuse). */
+#define MAX_REFUSED 16
+static char g_refused[MAX_REFUSED][32];
+static int g_refused_n;
+int hle_module_refuse(const char *name) {
+    if (g_refused_n >= MAX_REFUSED) return -1;
+    size_t k = 0;
+    for (; name[k] && name[k] != '.' && k + 1 < sizeof g_refused[0]; k++)
+        g_refused[g_refused_n][k] = (char)(name[k] >= 'A' && name[k] <= 'Z' ? name[k] + 32 : name[k]);
+    g_refused[g_refused_n][k] = 0;
+    return g_refused_n++;
+}
+static int refused(const char *name) {
+    char b[64];
+    base_of(name, b, sizeof b);
+    char *dot = strrchr(b, '.');
+    if (dot) *dot = 0;
+    for (int k = 0; k < g_refused_n; k++)
+        if (!strcmp(b, g_refused[k])) return 1;
+    return 0;
+}
+
 static uint32_t system_module(const char *name) {
     char b[64];
     base_of(name, b, sizeof b);
     char *dot = strrchr(b, '.');
     if (dot && strcmp(dot, ".dll")) return 0;
     if (dot) *dot = 0;
-    for (size_t k = 0; k < sizeof g_system / sizeof *g_system; k++)
-        if (!strcmp(b, g_system[k])) {
+    size_t nsys = sizeof g_system / sizeof *g_system;
+    for (size_t k = 0; k < nsys + (size_t)g_host_system_n; k++)
+        if (!strcmp(b, k < nsys ? g_system[k] : g_host_system[k - nsys])) {
             int i = find_by_name(name);
             if (i < 0) {
                 i = hle_module_add(name, 0x7E000000u + 0x10000u * (uint32_t)k, 0, 0, 0);
@@ -127,6 +164,11 @@ static void k_GetModuleFileNameA(void) {                 /* (hModule, buf, size)
 static void k_LoadLibraryA(void) {
     const char *name = ASTR(0);
     if (!name) { hle_set_last_error(ERROR_MOD_NOT_FOUND); RET(0, 1); }
+    if (refused(name)) {
+        fprintf(stderr, "[module] LoadLibraryA(\"%s\"): reported missing (the host refuses it)\n", name);
+        hle_set_last_error(ERROR_MOD_NOT_FOUND);
+        RET(0, 1);
+    }
     int i = find_by_name(name);
     if (i >= 0) { g_mod[i].refs++; RET(g_mod[i].base, 1); }
     uint32_t s = system_module(name);
