@@ -5,7 +5,7 @@
  * call), so a test may call the game's own functions by address:
  *
  *   u32 A | peek A N | str A | poke A HEX | alloc HEX | call A ECX ARGS...
- *   post MSG WPARAM LPARAM | hwnd | frames
+ *   post MSG WPARAM LPARAM | mouse MSG X Y | hwnd | frames
  *
  * Numbers are hex. The original game under test takes the same commands from
  * a DLL, so one script drives both ends of a multiplayer session.
@@ -82,6 +82,10 @@ static void run(char *p) {
         uint32_t a[4] = { hle_first_hwnd(), 0, 0, 0 };
         for (int i = 1; i < 4; i++) a[i] = num(&p);
         put32(shim("PostMessageA", 4, a));
+    } else if (word(&p, "mouse")) {                       /* the player's mouse: 200 it moves, 201 and 202 the button goes down and up */
+        uint32_t m = num(&p), x = num(&p), y = num(&p);
+        hle_input_mouse(m, (int)x, (int)y);
+        put("ok");
     } else if (word(&p, "hwnd")) put32(hle_first_hwnd());
     else if (word(&p, "frames")) put32(g_frames);
     else put("?");

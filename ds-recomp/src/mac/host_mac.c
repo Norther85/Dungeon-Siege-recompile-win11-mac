@@ -21,7 +21,10 @@
  * also U:, where Documents (the saves) and AppData are.
  *
  *   build-mac/DungeonSiege [--game DIR] [--trace] [--headless] [--watchdog S]
- *                          [-- GAME ARGS: fullscreen=false nointro=true ...]
+ *                          [--dry-run] [-- GAME ARGS: width=1280 nointro=true ...]
+ *
+ * build-mac.sh wraps it as "Dungeon Siege.app", with the game in
+ * Contents/Resources/game.
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -34,6 +37,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/ucontext.h>
@@ -55,7 +59,7 @@ char ds_user_dir[1024];
 static char g_host_dir[1024];
 static char g_cmdline[4096];
 static unsigned g_watchdog_s;
-static int g_headless, g_fullscreen;
+static int g_headless, g_fullscreen, g_dry;
 static pe_image g_img;
 
 /* ------------------------------------------------------------ folders */
@@ -72,13 +76,14 @@ static void mkdirs(const char *path) {
 }
 
 /* The game folder: --game, else beside this program (installed in the
- * game's folder), else the project's game/ link. */
+ * game's folder), else inside the .app, else the project's game/ link. */
 static int find_game(const char *arg) {
     char try[4][1024];
     int n = 0;
     if (arg) snprintf(try[n++], sizeof try[0], "%s", arg);
     else {
         snprintf(try[n++], sizeof try[0], "%s", g_host_dir);
+        snprintf(try[n++], sizeof try[0], "%s/../Resources/game", g_host_dir);
         snprintf(try[n++], sizeof try[0], "%s/../game", g_host_dir);
         snprintf(try[n++], sizeof try[0], "game");
     }
@@ -347,8 +352,42 @@ static void cmdline_add(const char *a) {
     snprintf(g_cmdline + n, sizeof g_cmdline - n, q ? " \"%s\"" : " %s", a);
 }
 
+/* The game's options for a start that names none (a double click on the
+ * .app): a window's picture at 1024x768. The game's own defaults are a
+ * display mode of its own and 800x600; on a Mac the window goes to full
+ * screen by itself (F11). What the player chose stands, on the command line
+ * or in Documents/Dungeon Siege/DungeonSiege.ini, which the game reads and
+ * keeps: the lines above its first [section], as "width = 1280". */
+static int option_named(const char *s, const char *name) {
+    size_t n = strlen(name);
+    while (*s == ' ' || *s == '\t') s++;
+    if (strncasecmp(s, name, n) != 0) return 0;
+    for (s += n; *s == ' ' || *s == '\t'; s++) {}
+    return *s == '=';
+}
+static void default_options(int argc, char **argv) {
+    static const char *const k_default[][2] = { { "fullscreen", "false" }, { "width", "1024" }, { "height", "768" } };
+    enum { N = sizeof k_default / sizeof *k_default };
+    int have[N] = { 0 };
+    for (int i = 1; i < argc; i++)
+        for (int k = 0; k < N; k++) have[k] |= option_named(argv[i], k_default[k][0]);
+    char path[1200], line[512];
+    snprintf(path, sizeof path, "%s/Documents/Dungeon Siege/DungeonSiege.ini", ds_user_dir);
+    FILE *f = fopen(path, "r");
+    while (f && fgets(line, sizeof line, f) && line[strspn(line, " \t")] != '[')
+        for (int k = 0; k < N; k++) have[k] |= option_named(line, k_default[k][0]);
+    if (f) fclose(f);
+    /* a size is two numbers: half of one is the player's, and the game's business */
+    if (have[1] || have[2]) have[1] = have[2] = 1;
+    for (int k = 0; k < N; k++) {
+        if (have[k]) continue;
+        snprintf(line, sizeof line, "%s=%s", k_default[k][0], k_default[k][1]);
+        cmdline_add(line);
+    }
+}
+
 static void usage(void) {
-    printf("usage: DungeonSiege [--game DIR] [--trace] [--headless] [--fullscreen] [--watchdog S]\n"
+    printf("usage: DungeonSiege [--game DIR] [--trace] [--headless] [--fullscreen] [--watchdog S] [--dry-run]\n"
            "                    [-- GAME ARGS...]   (fullscreen=false width=1280 height=960 nointro=true ...)\n");
 }
 
@@ -372,6 +411,7 @@ int main(int argc, char **argv) {
         else if (!strcmp(argv[i], "--trace")) win32hle_trace = 1;
         else if (!strcmp(argv[i], "--headless")) g_headless = 1;
         else if (!strcmp(argv[i], "--fullscreen")) g_fullscreen = 1;
+        else if (!strcmp(argv[i], "--dry-run")) g_dry = 1;     /* map and bind the game, and say so */
         else if (!strcmp(argv[i], "--watchdog") && i + 1 < argc) g_watchdog_s = (unsigned)strtoul(argv[++i], NULL, 0);
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h")) { usage(); return 0; }
         else if (argv[i][0] != '-') cmdline_add(argv[i]);      /* the game's own option */
@@ -384,6 +424,7 @@ int main(int argc, char **argv) {
     }
     const char *home = getenv("HOME");
     snprintf(ds_user_dir, sizeof ds_user_dir, "%s/%s", home ? home : "/tmp", USER_DIR);
+    default_options(argc, argv);
     char overlay[1100];
     snprintf(overlay, sizeof overlay, "%s/Game", ds_user_dir);
     mkdirs(overlay);
@@ -425,6 +466,7 @@ int main(int argc, char **argv) {
     recomp_pe_bind(&g_img, resolve);
     fprintf(stderr, "  mapped 0x%08X-0x%08X, entry 0x%08X, %d imports not yet answered\n",
             g_img.base, g_img.base + g_img.span, g_img.entry, g_unresolved);
+    if (g_dry) return g_unresolved ? 3 : 0;
 
     install_handlers();
     hle_mark_main_thread();

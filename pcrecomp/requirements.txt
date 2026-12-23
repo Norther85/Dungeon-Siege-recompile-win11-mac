@@ -1,0 +1,6 @@
+# The Python packages pcrecomp's tools use: pefile reads the exe, capstone
+# disassembles it for the catalog and the lifter. The versions Dungeon Siege
+# was lifted with.
+#   python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+pefile==2024.8.26
+capstone==5.0.9

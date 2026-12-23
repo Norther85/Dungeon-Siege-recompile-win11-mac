@@ -1,12 +1,14 @@
 <#
 .SYNOPSIS
   Dungeon Siege - static recompilation, start to finish, on Windows 10/11.
+  Double-click build.cmd: it runs this script.
 
 .DESCRIPTION
-  1. Checks what the build needs and says how to get anything missing
-     (-InstallMissing gets it with winget and pip).
+  1. Checks what the build needs. If something is missing it asks, and gets
+     it with winget and pip (-InstallMissing: without asking).
   2. Finds your game: -GameDir, else the GOG install, else the GOG installer
-     in cd\ (unpacked with innoextract, never run).
+     (setup_dungeon_siege_*.exe and its .bin) in cd\, beside this script or in
+     Downloads (unpacked with innoextract, never run).
   3. Recompiles DungeonSiege.exe to C and builds the 32-bit host:
      rebase -> catalog -> lift -> build. A stage whose inputs have not
      changed since its last run is skipped (-Force redoes them all).
@@ -18,22 +20,22 @@
   and stays on this machine.
 
 .EXAMPLE
-  .\build.ps1 -CheckOnly
+  .\build.cmd -CheckOnly
 .EXAMPLE
-  .\build.ps1                                   # find the game, build, install
+  .\build.cmd                                   # find the game, build, install
 .EXAMPLE
-  .\build.ps1 -GameDir "C:\GOG Games\Dungeon Siege"
+  .\build.cmd -GameDir "C:\GOG Games\Dungeon Siege"
 .EXAMPLE
-  .\build.ps1 -NoInstall                        # build only
+  .\build.cmd -NoInstall                        # build only
 .EXAMPLE
-  .\build.ps1 -Restore -GameDir "C:\GOG Games\Dungeon Siege"
+  .\build.cmd -Restore                          # the original game back
 #>
 [CmdletBinding()]
 param(
     [string]$GameDir,             # the folder with DungeonSiege.exe
     [string]$Installer,           # a GOG setup_dungeon_siege_*.exe to unpack instead
     [switch]$CheckOnly,           # the requirements, nothing else
-    [switch]$InstallMissing,      # winget/pip what is missing
+    [switch]$InstallMissing,      # winget/pip what is missing, without asking
     [switch]$NoInstall,           # build, do not touch the game folder
     [switch]$Restore,             # put the original exe back
     [switch]$Force,               # redo every stage
@@ -172,10 +174,12 @@ function Test-Requirements($game) {
         Need "Python 3.10+ (found $($script:Py.Version))" 'winget install Python.Python.3.12' 'Python.Python.3.12'
     } else {
         Ok "Python $($script:Py.Version) ($($script:Py.Exe))"
-        foreach ($mod in @('pefile', 'capstone')) {
+        # the versions of pcrecomp\requirements.txt
+        foreach ($pin in @('pefile==2024.8.26', 'capstone==5.0.9')) {
+            $mod = ($pin -split '==')[0]
             Invoke-Quiet { Invoke-Py -c "import $mod" } | Out-Null
             if ($LASTEXITCODE -eq 0) { Ok "Python module $mod" }
-            else { Need "Python module $mod" "$($script:Py.Exe) $($script:Py.Args -join ' ') -m pip install --user pefile capstone" "pip:$mod" }
+            else { Need "Python module $mod" "$($script:Py.Exe) $($script:Py.Args -join ' ') -m pip install --user $pin" "pip:$pin" }
         }
     }
 
@@ -203,8 +207,8 @@ function Test-Requirements($game) {
             if ($ie) { Ok "GOG installer $(Split-Path -Leaf $inst) (will be unpacked with innoextract)" }
             else { Need 'innoextract, to unpack the GOG installer' 'winget install dscharrer.innoextract' 'dscharrer.innoextract' }
         } else {
-            Need 'the game: no GOG install found, no installer in cd\' `
-                 'pass -GameDir "<folder with DungeonSiege.exe>", or put setup_dungeon_siege_*.exe in cd\' $null
+            Need 'the game: no GOG install found, and no GOG installer in Downloads or beside this script' `
+                 'install the game from GOG, or pass -GameDir "<folder with DungeonSiege.exe>"' $null
         }
     } else {
         $exe = Join-Path $game $ExeName
@@ -228,6 +232,18 @@ function Test-Requirements($game) {
     Write-Host ''
     Write-Host '  everything needed is here.' -ForegroundColor Green
     return $true
+}
+
+# Nothing is installed unasked. A run without a keyboard answers no here, and
+# has -InstallMissing to say yes with.
+function Confirm-Install {
+    $can = @($script:Missing | Where-Object { $_.Winget })
+    if ($can.Count -eq 0 -or [Console]::IsInputRedirected) { return $false }
+    Write-Host ''
+    Write-Host '  This script can get these for you, with winget and pip:'
+    foreach ($m in $can) { Info $m.What }
+    try { $answer = Read-Host '  Get them now? [Y/n]' } catch { return $false }
+    return ($answer -notmatch '^\s*n')
 }
 
 function Install-Missing {
@@ -256,9 +272,11 @@ function Install-Missing {
 
 function Get-Installer {
     if ($Installer) { return (Resolve-Path -LiteralPath $Installer).Path }
-    $c = Get-ChildItem -LiteralPath (Join-Path $Root 'cd') -Filter 'setup_dungeon_siege_*.exe' -ErrorAction SilentlyContinue |
-         Select-Object -First 1
-    if ($c) { return $c.FullName }
+    foreach ($d in @((Join-Path $Root 'cd'), $Root, (Join-Path $env:USERPROFILE 'Downloads'))) {
+        $c = Get-ChildItem -LiteralPath $d -Filter 'setup_dungeon_siege_*.exe' -ErrorAction SilentlyContinue |
+             Select-Object -First 1
+        if ($c) { return $c.FullName }
+    }
     return $null
 }
 
@@ -391,7 +409,7 @@ function Assert-NotRunning($game) {
 function Assert-Writable($game) {
     $probe = Join-Path $game ".recomp-write-test-$PID"
     try { [IO.File]::WriteAllText($probe, 'x'); Remove-Item -LiteralPath $probe }
-    catch { Die "cannot write to $game. Run this from a terminal opened as administrator (Program Files needs it)." }
+    catch { Die "cannot write to $game. Right-click build.cmd and choose Run as administrator (Program Files needs it)." }
 }
 
 function Install-Recomp($game) {
@@ -426,7 +444,7 @@ function Install-Recomp($game) {
     Ok "$ExeName is now the recompiled game (with $ImageName beside it)"
     Info "start it as before (GOG Galaxy, the shortcut, or $exe)."
     Info "the game's options still work: DungeonSiege.exe fullscreen=false"
-    Info "undo: .\build.ps1 -Restore -GameDir `"$game`""
+    Info "undo: .\build.cmd -Restore -GameDir `"$game`""
 }
 
 function Restore-Original($game) {
@@ -456,14 +474,21 @@ if ($Restore) {
 
 $game = Resolve-GameDir
 $ready = Test-Requirements $game
-if (-not $ready -and $InstallMissing) {
+if (-not $ready -and -not $InstallMissing -and -not $CheckOnly) { $InstallMissing = Confirm-Install }
+# What one round gets can show what the next one needs (Python first, then its
+# modules): up to three, as long as each gets something.
+for ($round = 1; -not $ready -and $InstallMissing -and $round -le 3; $round++) {
+    $before = @($script:Missing | ForEach-Object { $_.What }) -join '|'
     Install-Missing
     $ready = Test-Requirements $game
+    $after = @($script:Missing | ForEach-Object { $_.What }) -join '|'
+    if ($after -eq $before) { break }
 }
 if ($CheckOnly) { if ($ready) { exit 0 } else { exit 1 } }
-if (-not $ready) { Die 'requirements missing (above). -InstallMissing gets what winget and pip can.' }
+if (-not $ready) { Die 'requirements missing (above). build.cmd -InstallMissing gets what winget and pip can.' }
 
 if (-not $game) { $game = Expand-Installer }
+if (-not $NoInstall) { Assert-Writable $game }     # better known before the long build than after it
 Build-All $game
 Test-Host $game
 if ($NoInstall) {
