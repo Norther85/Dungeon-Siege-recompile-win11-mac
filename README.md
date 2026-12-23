@@ -1,114 +1,209 @@
 # Dungeon Siege — static recompilation
 
-Dungeon Siege (Gas Powered Games / Microsoft, 2002; GOG 1.11.1, build 52932)
-**statically recompiled to C**, built as a native 32-bit Windows 11 program and
-as an arm64 macOS one. Same toolkit and layout as the Desperados and Jagged
-Alliance 2 recompilations ([pcrecomp](https://github.com/sp00nznet/pcrecomp),
-MIT, kept in `pcrecomp/`).
+Dungeon Siege (Gas Powered Games, 2002; the GOG release 1.11.1) **statically
+recompiled to C**, so that it runs as native code: a Windows 11 program, and
+an Apple silicon app on a Mac, without an emulator or Wine. One script per
+system gets the tools, finds your copy of the game and builds it.
 
-> No game files are included. The C is generated on your machine from your
-> own copy and stays there (gitignored).
+**A Mac can play together with the original Windows game** on a local network:
+the Mac version speaks the game's own network protocol, Microsoft's DirectPlay
+8. See [Multiplayer](#multiplayer) and [how that works](docs/directplay.md).
 
-Status: plays on Windows 11 and on Apple silicon Macs, and Macs play with
-Windows PCs over the local network ([Multiplayer](#multiplayer) says what has
-been tried). Findings along the way are in `docs/plan.md`.
+> **No game files are included.** You need your own copy from GOG. The C is
+> made on your machine from that copy and stays there: it is gitignored, like
+> the game itself.
 
-## Build on Windows
+## Screenshots
 
-```powershell
-.\build.ps1 -NoInstall
-```
+<p align="center">
+  <img src="screenshots/main-menu.jpg" width="49%" alt="The main menu, on the Mac">
+  <img src="screenshots/stonebridge.jpg" width="49%" alt="The start of the game at Stonebridge, on the Mac">
+</p>
+<p align="center">
+  <img src="screenshots/match-on-mac.jpg" width="49%" alt="A multiplayer match, seen from the Mac that hosts it">
+  <img src="screenshots/match-on-windows.jpg" width="49%" alt="The same match, seen from the Windows game that joined it">
+</p>
 
-or by hand, from `ds-recomp\`:
+Top: the Mac app. Bottom: one match at the same moment, on the Mac that hosts
+it (left) and in the original Windows game that joined it (right).
 
-```powershell
-py -3 tools\rebase.py; py -3 tools\catalog.py; py -3 run_lift.py; .\build.cmd
-```
+## Play it on a Mac
 
-## Run on Windows (development)
+You need a Mac with Apple silicon, 4 GB of free space, and the game's offline
+installer for Windows from your GOG library: both files,
+`setup_dungeon_siege_….exe` and its `-1.bin`. They can stay in Downloads.
 
-From `ds-recomp\` (`game` is a junction to `extract\gog`):
+1. Download this project (the green **Code** button, **Download ZIP**) and
+   unpack it.
+2. Open **Terminal**, type `bash` and a space, drag `build-mac.sh` from the
+   project's folder into the window, and press Return.
+3. When it is done, Finder shows **Dungeon Siege.app**. Double-click it to
+   play, or drag it into Applications first.
 
-```powershell
-.\build\DungeonSiege.exe --run --game game -- fullscreen=false nointro=true
-```
+The script gets the build tools itself. If [Homebrew](https://brew.sh) is
+missing it asks first, and Homebrew's own installer then asks for your Mac's
+password. The build takes about five minutes on an M4, plus the downloads the
+first time.
 
-Arguments after `--` go to the game. Diagnostics: `--watchdog S`,
-`--shot S FILE.bmp`, `--click S X Y`, `--mclick S X Y` (real mouse),
-`--type S TEXT`, `--native-trace`, `--profile S N`; a trace build
-(`BUILD_DIR=build-trace`, `CMAKE_ARGS=-DDS_TRACE=ON`) adds `--calltrace FILE`.
-A crash writes `DungeonSiege_crash.log` next to the exe.
+| Option | |
+|---|---|
+| `--check` | only say what is there and what is missing |
+| `--game DIR` | use an installed copy: the folder with `DungeonSiege.exe` |
+| `--install` | also copy the app into Applications |
+| `--link` | a small app that uses the game's folder where it is |
+| `--run` | start the game when it is built |
+| `--force` | redo every step; otherwise finished ones are skipped |
 
-## macOS (Apple silicon)
+`bash build-mac.sh --help` lists the rest. The app is for the Mac that built
+it: it is not signed for others, and it uses Homebrew's libraries.
 
-The same recompiled C, built for arm64: pcrecomp's `win32hle` answers the
-game's Windows imports on SDL2, Metal, ffmpeg and the Mac's own libc. It needs
-the Xcode command line tools (`xcode-select --install`), Python 3.10+ and
-[Homebrew](https://brew.sh); without ffmpeg the game has no music, voices or
-videos. From this folder, with the GOG game's files in `extract/gog`:
+## Play it on Windows
 
-```bash
-brew install cmake ninja pkgconf sdl2 sdl2_ttf ffmpeg
-python3 -m venv pcrecomp/.venv && pcrecomp/.venv/bin/pip install pefile capstone
-cd ds-recomp && ln -s ../extract/gog game
-PY=../pcrecomp/.venv/bin/python
-$PY tools/rebase.py && $PY tools/catalog.py && $PY run_lift.py && ./build_mac.sh
-build-mac/DungeonSiege --game game -- fullscreen=false width=1024 height=768 nointro=true zonematch=true
-```
+You need Windows 10 or 11 (64-bit), 4 GB of free space, and the game installed
+from GOG.
 
-Saves and settings are in `~/Library/Application Support/Dungeon Siege
-Recompiled`. For tests, `DS_CTL_PORT=N` opens a remote control on this machine
-only (`src/mac/ctl_mac.c`) and `HLE_DPLOG=1` logs the network.
+1. Download this project (the green **Code** button, **Download ZIP**) and
+   unpack it.
+2. Double-click `build.cmd`. It lists what is missing and asks before it gets
+   it: Python, and Microsoft's C++ build tools (several GB).
+3. When it is done, start the game as always, from GOG Galaxy or its shortcut.
+
+The recompiled program takes the place of `DungeonSiege.exe` in the game's
+folder. The original stays beside it as `DungeonSiege.original.exe`, and
+`build.cmd -Restore` puts it back. If the game is in `Program Files`,
+right-click `build.cmd` and choose **Run as administrator**. Without an
+installed game the script unpacks GOG's offline installer from Downloads; the
+game is then `extract\gog\DungeonSiege.exe` in the project's folder.
+
+| Option | |
+|---|---|
+| `-CheckOnly` | only say what is there and what is missing |
+| `-InstallMissing` | get what is missing without asking |
+| `-GameDir DIR` | the folder with `DungeonSiege.exe`, if it is not found |
+| `-NoInstall` | build only, and leave the game's folder alone |
+| `-Restore` | put the original program back |
+| `-Force` | redo every step; otherwise finished ones are skipped |
 
 ## Multiplayer
 
-The Mac build speaks Microsoft's DirectPlay 8 protocol itself
-(`pcrecomp/runtime/win32hle/dpnet`), so Macs and PCs join each other's games.
-Start every copy with `zonematch=true` (without it the menu says multiplayer is
-disabled) and choose the local network.
+All computers must be on the same network.
+
+1. One player chooses **Multiplayer**, **Network**, **Host Game**.
+2. The others choose **Multiplayer**, **Network**, the game in the list, and
+   **Join**.
+3. Everyone picks a hero, the guests tick **I'm Ready to Begin**, and the host
+   presses **Start Game**.
 
 | Host | Joining | State |
-| --- | --- | --- |
+|---|---|---|
 | Mac | Mac | works |
-| Mac | Windows, the original GOG game | works in CrossOver; not yet tried on a PC |
-| Windows, the original GOG game | Mac | works in CrossOver; not yet tried on a PC |
-| either | with this repository's Windows build | not tried; it needs a rebuild with the x87 rounding fix |
+| Mac | Windows, GOG's original game | works in CrossOver; still to be tried on a real PC |
+| Windows, GOG's original game | Mac | works in CrossOver; still to be tried on a real PC |
+| any | Windows, built from this project | not tried yet |
 
-To join a game that is already being played, its host must allow players to
-join in progress. If a PC's game is not listed, let `DungeonSiege.exe` and
-`dpnsvr.exe` through its firewall on private networks.
+- **The network question.** macOS asks once whether the game may use the local
+  network, and Windows' firewall asks about private networks. Allow both.
+- **"Disabled".** GOG's release switches its Multiplayer button off. The
+  builds from this project switch it on again. The original game needs
+  `zonematch=true` at the end of its shortcut's target. The ZoneMatch button
+  itself stays disabled: Microsoft closed that service long ago.
+- **The game is not in the list.** Choose **Internet** instead of Network and
+  type the host's address.
+- **Joining a match that is already running** works if its host allows it in
+  the game settings.
+
+## Keys, settings and saves
+
+| | Mac | Windows |
+|---|---|---|
+| full screen and back | F11 or Option+Return | F11 or Alt+Enter |
+| scaling: sharp, smooth, CRT, nearest, integer | F12 | F12 |
+| color: natural or vivid | | F9 |
+| let go of the mouse | Ctrl+Cmd | |
+
+On a Mac keyboard the F keys may need fn.
+
+Saves and settings:
+
+- Mac:
+  `~/Library/Application Support/Dungeon Siege Recompiled/Documents/Dungeon Siege`
+- Windows: `Documents\Dungeon Siege`, the same as the original game. The
+  picture settings are in `DungeonSiege_recomp.ini` beside the program.
+
+The Mac app starts in a window at 1024x768. For another size, write two lines
+at the very top of `DungeonSiege.ini` in that folder, for example
+`width = 1600` and `height = 1200`.
+
+## If something goes wrong
+
+- **The script stops.** It says what is missing and how to get it. Run it
+  again afterwards: finished steps are skipped. Logs are in
+  `ds-recomp/work/logs`.
+- **The Mac app stops starting** after Homebrew has updated its libraries: run
+  `build-mac.sh` again and use the new app.
+- **Windows says it needs DirectPlay** (multiplayer): let it, or switch it on
+  in *Turn Windows features on or off*, *Legacy Components*.
+- **"Missing resources" when joining**: that Windows copy was built from an
+  older version of this project. Build it again.
+- **The Windows game crashes**: `DungeonSiege_crash.log` beside the program
+  names the place.
+
+## State
+
+| | |
+|---|---|
+| Recompiled to C | 39,678 functions, 0 errors |
+| Windows 11 | playable: videos, menus, new game, save and load |
+| Mac | playable: videos, music, menus, fights, save and load |
+| Not checked yet | a whole playthrough; a match with a real Windows PC |
+
+## How it works
+
+1. `rebase` copies `DungeonSiege.exe` and checks that it is the known version.
+2. `catalog` finds every function in it.
+3. `lift` turns each of them into C.
+4. The C is compiled for your machine and runs on the game's own data.
+
+On Windows that C uses Windows itself. On the Mac, pcrecomp's `win32hle`
+answers the 381 Windows functions the game calls: Direct3D 7 becomes Metal,
+sound and videos go through ffmpeg, and DirectPlay 8 is
+[its own implementation](docs/directplay.md). The findings along the way are
+in [docs/plan.md](docs/plan.md).
+
+For development, in `ds-recomp`:
+
+```powershell
+.\build\DungeonSiege.exe --run --game "C:\GOG Games\Dungeon Siege" -- fullscreen=false nointro=true
+```
+
+```bash
+build-mac/DungeonSiege --game ../extract/gog -- nointro=true
+```
+
+What follows `--` goes to the game. The Windows program also takes `--scale
+crt`, `--look vivid`, `--watchdog S`, `--shot S FILE.bmp` and `--click S X Y`,
+and in the game Ctrl+F11 logs where it is and Ctrl+F12 ends it at once. On the
+Mac, `HLE_DPLOG=1` logs the network and `DS_CTL_PORT=N` opens a remote control
+for tests, on that Mac only.
 
 ## Layout
 
 ```
-build.ps1, build.cmd   one-step build / install / restore (from the JA2 project)
-pcrecomp/              recompiler toolkit and native32 runtime
-ds-recomp/             this game: tools/, run_lift.py, src/runtime/host.c (Windows), src/mac/
-docs/plan.md           findings and status
-cd/, extract/          your installer and its unpacked copy (gitignored)
+build-mac.sh           the one-step build on a Mac
+build.cmd, build.ps1   the one-step build on Windows, and the way back
+ds-recomp/             this game: tools, the Windows host, the Mac host (src/mac)
+pcrecomp/              the recompiler, its Windows runtime and win32hle
+docs/                  how the network works, and the findings
+cd/, extract/          an installer and its unpacked copy (gitignored)
 ```
 
-## Running against the installed game
+## Credits and licence
 
-```powershell
-.\ds-recomp\build\DungeonSiege.exe --run --game "C:\GOG Games\Dungeon Siege" -- fullscreen=false
-```
-
-Display (the game draws at its own resolution; the picture is scaled to the
-window with the same shaders as the Desperados port):
-
-| Key | Does |
-| --- | --- |
-| **F11** or **Alt+Enter** | borderless fullscreen and back to a framed, resizable window |
-| **F12** | scaling: sharp, smooth, crt, nearest, integer |
-| **F9** | color: natural or vivid |
-
-The choices are kept in `DungeonSiege_recomp.ini` beside the program
-(`[display]` scale, vivid, fullscreen; `presenter=0` leaves the picture to GOG's
-wrapper). On the command line: `--scale crt`, `--look vivid`, `--windowed`,
-`--fullscreen`, `--no-presenter`. The host writes GOG's `dxcfg.ini` beside
-itself (the wrapper reads it from the program's folder) so the wrapper renders
-in a window at the game's resolution.
-
-Debugging: **Ctrl+F11** writes where the game is to the log (useful when it
-hangs), **Ctrl+F12** kills it at once.
+- The recompiler: [pcrecomp](https://github.com/sp00nznet/pcrecomp) by
+  sp00nz, MIT (`pcrecomp/NOTICE`, `pcrecomp/LICENSES/`). This project is MIT
+  too.
+- The DirectPlay protocol library: DPNet, from the
+  [Freelancer decompilation](https://github.com/Cellcote/Freelancer-Decomp),
+  public domain.
+- Dungeon Siege is a trademark of Square Enix and was made by Gas Powered
+  Games. This project contains none of its code or data.

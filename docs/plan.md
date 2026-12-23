@@ -48,19 +48,31 @@ Fixed on the way:
 
 ## Open
 
-- **Input on the front end.** Clicks posted as window messages are ignored by
-  the hero screen; the game seems to read the real button state. Being
-  tested by hand. Some earlier runs ended with a clean `ExitProcess(0)` around
-  a click; `sub_00417B87` runs input callbacks in a `__try` and marks the app
-  `'FAIL'` (0x00417C2B) when one raises, which is one way that happens.
+- A whole playthrough, on either system.
+- Multiplayer with a real Windows PC (tried so far: Mac with Mac, and both
+  ways with GOG's game in CrossOver), and with this project's Windows build,
+  which has to be made again after the x87 rounding change in pcrecomp.
+- In CrossOver the Windows game crashed once in 25 match starts, inside GOG's
+  `ddraw.dll` while it changed the picture size. Cause not found.
+- `build.ps1` in this form has not been run on Windows yet; the steps it
+  shares with the Desperados project's have.
 - `SetWindowsHookExA(WH_KEYBOARD_LL, 0x00414402, hMod=0x00400000)` fails (a
   mapped image is no module); it only blocks the Windows key.
 - `--native` (original code in the host) crashes on a natively started
   thread's callback (`mach_enter` from `cb_tramp`); the bisect tools need it.
 - 446 functions with no terminator in the lift: check when one is reached.
-- Install step (`build.ps1`) adapted from JA2 but not yet run end to end.
-- Mac port: native32 is MSVC x86 inline asm; the POSIX backends exist
-  (`ntposix.c`, `w32kposix.c`), Direct3D 7 needs a translation layer.
+
+## The Mac port (done)
+
+The same lifted C on pcrecomp's `win32hle` (`ds-recomp/src/mac`): Direct3D 7 on
+Metal, Miles Sound System and Bink through ffmpeg, DirectPlay 8 of its own
+([directplay.md](directplay.md)). `build-mac.sh` makes the app.
+
+## Multiplayer in the main menu
+
+This release answers its Multiplayer button with "disabled" unless the game
+was started with `zonematch=true`. `tools/rebase.py` (`PATCHES`, 0x004BB7CF)
+makes the button open the multiplayer screen, in both builds.
 
 ## Fix: stuck on the logo splash (2026-12-20)
 
