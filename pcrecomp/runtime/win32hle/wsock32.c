@@ -286,12 +286,36 @@ static void w_gethostbyname(void) {
     static __thread guest_hostent *he;
     if (!he) he = (guest_hostent *)hle_alloc(sizeof *he);
     const char *name = ASTR(0);
-    struct hostent *h = name ? gethostbyname(name) : NULL;
     memset(he, 0, sizeof *he);
     he->name = hle_va(he->nm);
     he->aliases = hle_va(&he->none);
     he->type = 2, he->len = 4;
     he->list = hle_va(he->lp);
+    /* Windows always resolves its own name, and at once: it is the addresses
+     * of its adapters. A Mac's (a .local name) may not be in the resolver
+     * gethostbyname uses, which then searches the network for it (Dungeon
+     * Siege's Internet screen stood still for 35 s) and may find nothing (Yuri's
+     * Revenge's WOnline screen goes on only with an address). So it is answered
+     * here: the interfaces' IPv4 addresses, a local network's before a
+     * tunnel's, or loopback. */
+    char self[256];
+    if (name && gethostname(self, sizeof self) == 0 && !strcasecmp(name, self)) {
+        snprintf(he->nm, sizeof he->nm, "%s", self);
+        int n = 0;
+        struct ifaddrs *ifs = NULL;
+        if (getifaddrs(&ifs) == 0) {
+            for (int tunnel = 0; tunnel < 2; tunnel++)
+                for (struct ifaddrs *i = ifs; i && n < 8; i = i->ifa_next)
+                    if (i->ifa_addr && i->ifa_addr->sa_family == AF_INET && !(i->ifa_flags & IFF_LOOPBACK) && (i->ifa_flags & IFF_UP)
+                        && !!(i->ifa_flags & IFF_POINTOPOINT) == tunnel)
+                        memcpy(&he->addr[n++], &((struct sockaddr_in *)i->ifa_addr)->sin_addr, 4);
+            freeifaddrs(ifs);
+        }
+        if (!n) he->addr[n++] = htonl(INADDR_LOOPBACK);
+        for (int i = 0; i < n; i++) he->lp[i] = hle_va(&he->addr[i]);
+        RETP(he, 1);
+    }
+    struct hostent *h = name ? gethostbyname(name) : NULL;
     if (h && h->h_addrtype == AF_INET) {
         snprintf(he->nm, sizeof he->nm, "%s", h->h_name);
         for (int i = 0; i < 8 && h->h_addr_list[i]; i++) {
@@ -300,24 +324,8 @@ static void w_gethostbyname(void) {
         }
         RETP(he, 1);
     }
-    /* Windows always resolves its own name; a Mac's (a .local name) may not
-     * be in the resolver gethostbyname uses, and a game that looks itself up
-     * goes on as if it had an address (Yuri's Revenge's WOnline screen does).
-     * Its own name is its interfaces' IPv4 addresses, or loopback. */
-    char self[256];
-    if (!name || gethostname(self, sizeof self) != 0 || strcasecmp(name, self)) { g_wsa_error = WSAHOST_NOT_FOUND; RET(0, 1); }
-    snprintf(he->nm, sizeof he->nm, "%s", self);
-    int n = 0;
-    struct ifaddrs *ifs = NULL;
-    if (getifaddrs(&ifs) == 0) {
-        for (struct ifaddrs *i = ifs; i && n < 8; i = i->ifa_next)
-            if (i->ifa_addr && i->ifa_addr->sa_family == AF_INET && !(i->ifa_flags & IFF_LOOPBACK) && (i->ifa_flags & IFF_UP))
-                memcpy(&he->addr[n++], &((struct sockaddr_in *)i->ifa_addr)->sin_addr, 4);
-        freeifaddrs(ifs);
-    }
-    if (!n) he->addr[n++] = htonl(INADDR_LOOPBACK);
-    for (int i = 0; i < n; i++) he->lp[i] = hle_va(&he->addr[i]);
-    RETP(he, 1);
+    g_wsa_error = WSAHOST_NOT_FOUND;
+    RET(0, 1);
 }
 
 /* ---- WSAAsyncSelect ---- */

@@ -31,7 +31,20 @@ MODULES = {
 KNOWN = {'DungeonSiege.exe': '41f14b145e030f2decd95e9f434ccd1de0729ba13d1c5628c4bd9536ee938a02'}
 # Byte patches applied to the images, before lifting: (module, VA, the
 # original bytes, the new ones). Each is checked against the original.
-PATCHES = []
+PATCHES = [
+    # The main menu's Multiplayer button. This release answers it with a box
+    # that says "Disabled", though all of multiplayer is still behind it (the
+    # start option zonematch=true gets there). The button now puts the menu
+    # away and opens the Multiplayer screen:
+    #   mov ecx, esi            ; the front end
+    #   call 0x004BD8C2         ; hide its menus
+    #   mov ecx, [0x007A0610]   ; UIMultiplayer
+    #   call 0x00490F4E         ; its own "show_multiplayer_main"
+    #   nop (14 times), and on to the button's sound, as before
+    ('DungeonSiege.exe', 0x004BB7CF,
+     bytes.fromhex('8d45f0680874770050e82d1af7ff5959508bcee8c66d00008d4df0e8c774f4ff'),
+     bytes.fromhex('8bcee8ec2000008b0d10067a00e86d57fdff') + b'\x90' * 14),
+]
 
 
 def rebase(raw, base):
